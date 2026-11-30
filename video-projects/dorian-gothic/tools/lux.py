@@ -119,7 +119,13 @@ def portrait(pid, cx, cy, w, h, mode='young', dark_bg=False, seed=3):
     sc = cw/380
     pcx, pcy = x+cw*0.5, y+ch*0.62
     if mode in ('young', 'both'): s += profile(pid + 'y', pcx, pcy, sc*1.05)
-    if mode in ('aged', 'both'): s += f'<g id="{pid}ag" opacity="{1 if mode=="aged" else 0}">{profile(pid + 'a', pcx, pcy, sc*1.05, aged=True)}</g>'
+    if mode in ('aged', 'both'):
+        s += f'<clipPath id="{pid}half"><rect x="{pcx+10*sc}" y="{y}" width="{cw}" height="{ch}"/></clipPath>' if mode == 'split' else ''
+        s += f'<g id="{pid}ag" opacity="{1 if mode=="aged" else 0}">{profile(pid + 'a', pcx, pcy, sc*1.05, aged=True)}</g>'
+    if mode == 'split':
+        s += profile(pid + 'y', pcx, pcy, sc*1.05)
+        s += f'<clipPath id="{pid}half"><rect x="{pcx+0*sc}" y="{y}" width="{cw}" height="{ch}"/></clipPath>'
+        s += f'<g clip-path="url(#{pid}half)"><rect x="{pcx}" y="{y}" width="{cw}" height="{ch}" fill="url(#paintBgDark)"/>{profile(pid + 'a', pcx, pcy, sc*1.05, aged=True)}</g>'
     s += f'<rect id="{pid}dk" x="{x}" y="{y}" width="{cw}" height="{ch}" fill="#000" opacity="0"/>'
     s += cracks(pid + 'cr', x, y, cw, ch, seed=seed)
     s += f'<g id="{pid}eye" opacity="0"><circle cx="{pcx+22*sc}" cy="{pcy-48*sc}" r="{60*sc}" fill="url(#redG)"/></g>'
@@ -159,10 +165,10 @@ def bokeh(i, n=18, warm=True, y0=200, y1=1500):
         s += f'<circle cx="{x}" cy="{y}" r="{rad}" fill="{col}" opacity="{r.uniform(0.10, 0.28):.2f}"/>'
     return s + '</g>'
 
-def man(mid, x, y, s=1.0, hat=True, phone=False, fill='#05070a', rim='#d9a85a'):
+def man(mid, x, y, s=1.0, hat=True, phone=False, fill='#05070a', rim='#d9a85a', flip=False):
     d = ("M-34,-492 L34,-492 C70,-486 82,-460 80,-410 L70,-300 C66,-250 52,-215 40,-200 L46,-170 L40,0 L8,0 L4,-160 L-8,-160 "
          "L-12,0 L-44,0 L-42,-170 L-50,-200 C-70,-220 -76,-260 -78,-330 L-82,-410 C-84,-460 -66,-486 -34,-492 Z")
-    o = f'<g transform="translate({x},{y}) scale({s})"><g id="{mid}">'
+    o = f'<g transform="translate({x},{y}) scale({-s if flip else s},{s})"><g id="{mid}">'
     o += f'<path d="M-50,-205 L-112,-70 L-60,-120 Z" fill="{fill}"/>'
     o += f'<path d="{d}" fill="{fill}" stroke="{rim}" stroke-width="3" opacity="1"/>'
     o += f'<ellipse cx="2" cy="-524" rx="26" ry="32" fill="{fill}" stroke="{rim}" stroke-width="2.5"/>'
@@ -171,10 +177,10 @@ def man(mid, x, y, s=1.0, hat=True, phone=False, fill='#05070a', rim='#d9a85a'):
     if phone: o += f'<path d="M66,-450 L122,-416 L112,-520" fill="none" stroke="{fill}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><rect x="98" y="-566" width="26" height="42" rx="4" fill="#fff" opacity="0.95" transform="rotate(8 111 -545)"/><circle cx="112" cy="-546" r="60" fill="url(#whiteG)"/>'
     return o + '</g></g>'
 
-def woman(wid, x, y, s=1.0, phone=False, fill='#05070a', rim='#d9a85a'):
+def woman(wid, x, y, s=1.0, phone=False, fill='#05070a', rim='#d9a85a', flip=False):
     d = ("M-34,-480 L34,-480 C60,-476 70,-440 56,-380 C50,-340 44,-300 40,-262 C90,-230 150,-150 190,-40 C195,-20 190,-6 170,0 "
          "L-170,0 C-190,-6 -195,-20 -190,-40 C-150,-150 -90,-230 -40,-262 C-44,-300 -50,-340 -56,-380 C-70,-440 -60,-476 -34,-480 Z")
-    o = f'<g transform="translate({x},{y}) scale({s})"><g id="{wid}">'
+    o = f'<g transform="translate({x},{y}) scale({-s if flip else s},{s})"><g id="{wid}">'
     o += f'<path d="{d}" fill="{fill}" stroke="{rim}" stroke-width="3"/>'
     o += f'<ellipse cx="2" cy="-512" rx="25" ry="30" fill="{fill}" stroke="{rim}" stroke-width="2.5"/><circle cx="-14" cy="-546" r="19" fill="{fill}" stroke="{rim}" stroke-width="2"/>'
     o += f'<path d="M-40,-476 C-60,-440 -60,-420 -50,-400 M40,-476 C60,-440 62,-420 52,-400" fill="none" stroke="#e9e4d6" stroke-width="5" opacity="0.7"/>'

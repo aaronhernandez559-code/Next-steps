@@ -15,4 +15,10 @@ highlighted in yellow. Everything is original vector art (SVG) animated with GSA
 
 ## Status
 
-Done: art kit and test sheet. To do: the 14 scenes, word-by-word captions, scene cross-dissolves, render.
+Built: all 14 scenes, word-by-word captions (spoken word in yellow), cross-dissolves, narration and score.
+Rebuild with `python3 tools/gen_gothic.py` (writes `index.html`), then `npm run check` and `npm run render`.
+The rendered video is `renders/dorian-gothic.mp4`.
+
+Notes: the art is flat vector, so faces are painted profiles and the people are silhouettes; it will not look as
+photographic as AI-generated stills. To go further, drop generated images into `assets/` and animate them with
+slow pushes, parallax and the same captions.
