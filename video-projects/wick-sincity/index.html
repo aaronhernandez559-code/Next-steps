@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --red:#e00000; --font-display:"League Gothic","Inter","Helvetica Neue",Arial,sans-serif; --font-body:"Inter","Helvetica Neue",Arial,sans-serif; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#000; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:#000; color:#fff; font-family:var(--font-body); }
+      .abs { position:absolute; }
+      .sky { position:absolute; left:0; bottom:0; width:1920px; height:150px; color:#fff; --win:#000; }
+      .inv-sky { color:#000; --win:#fff; }
+      .scene { position:absolute; inset:0; opacity:0; color:#fff; --bgc:#000; }
+      .scene.inv { color:#000; --bgc:#fff; }
+      .bgw { inset:0; background:#fff; }
+      .stage { position:absolute; left:0; top:320px; width:1920px; height:440px; }
+      .kicker { position:absolute; left:0; width:100%; top:60px; text-align:center; font-size:32px; font-weight:800; letter-spacing:0.45em; text-transform:uppercase; }
+      .title { position:absolute; left:100px; width:1720px; top:100px; text-align:center; font-family:var(--font-display); font-size:170px; line-height:1.05; white-space:nowrap; font-weight:400; text-transform:uppercase; letter-spacing:0.01em; }
+      .scene.red .title { color:var(--red); }
+      .rule { position:absolute; left:560px; width:800px; top:292px; height:10px; background:#fff; }
+      .scene.inv .rule { background:#000; }
+      .scene.red .rule { background:var(--red); }
+      .cap { position:absolute; left:260px; width:1400px; top:772px; text-align:center; font-size:46px; font-weight:600; line-height:1.3; }
+      .num { position:absolute; right:90px; top:60px; font-size:30px; font-weight:800; letter-spacing:0.2em; }
+      #rain { left:-300px; top:-270px; width:2520px; height:1620px; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='270'><line x1='136' y1='101' x2='136' y2='179' stroke='white' stroke-width='3'/><line x1='277' y1='17' x2='277' y2='80' stroke='white' stroke-width='2'/><line x1='32' y1='50' x2='32' y2='91' stroke='white' stroke-width='2'/><line x1='246' y1='73' x2='246' y2='131' stroke='white' stroke-width='3'/><line x1='58' y1='156' x2='58' y2='205' stroke='white' stroke-width='2'/><line x1='116' y1='114' x2='116' y2='165' stroke='white' stroke-width='2'/><line x1='205' y1='50' x2='205' y2='88' stroke='white' stroke-width='2'/><line x1='233' y1='42' x2='233' y2='84' stroke='white' stroke-width='2'/><line x1='8' y1='63' x2='8' y2='110' stroke='white' stroke-width='2'/><line x1='91' y1='84' x2='91' y2='138' stroke='white' stroke-width='2'/><line x1='282' y1='170' x2='282' y2='217' stroke='white' stroke-width='2'/><line x1='106' y1='108' x2='106' y2='161' stroke='white' stroke-width='2'/><line x1='190' y1='116' x2='190' y2='160' stroke='white' stroke-width='2'/><line x1='141' y1='26' x2='141' y2='81' stroke='white' stroke-width='2'/><line x1='7' y1='162' x2='7' y2='239' stroke='white' stroke-width='3'/><line x1='179' y1='26' x2='179' y2='79' stroke='white' stroke-width='2'/></svg>"); background-size:300px 270px; background-repeat:repeat; transform:skewX(-14deg); mix-blend-mode:difference; opacity:0.45; }
+      #slash { left:-400px; top:-100px; width:150px; height:1300px; background:var(--red); transform:skewX(-18deg); }
+      #fade { inset:0; background:#000; opacity:0; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute"><defs><symbol id="sky" viewBox="0 0 1920 150"><rect x="0" y="39" width="127" height="111" fill="currentColor"/><rect x="138" y="105" width="151" height="45" fill="currentColor"/><rect x="298" y="43" width="71" height="107" fill="currentColor"/><rect x="378" y="44" width="95" height="106" fill="currentColor"/><rect x="477" y="81" width="110" height="69" fill="currentColor"/><rect x="588" y="61" width="107" height="89" fill="currentColor"/><rect x="701" y="38" width="79" height="112" fill="currentColor"/><rect x="781" y="103" width="71" height="47" fill="currentColor"/><rect x="862" y="86" width="141" height="64" fill="currentColor"/><rect x="1004" y="57" width="120" height="93" fill="currentColor"/><rect x="1133" y="37" width="152" height="113" fill="currentColor"/><rect x="1292" y="93" width="143" height="57" fill="currentColor"/><rect x="1438" y="86" width="162" height="64" fill="currentColor"/><rect x="1601" y="104" width="123" height="46" fill="currentColor"/><rect x="1735" y="78" width="120" height="72" fill="currentColor"/><rect x="1865" y="32" width="55" height="118" fill="currentColor"/><rect x="12" y="117" width="12" height="18" fill="var(--win)"/><rect x="38" y="85" width="12" height="18" fill="var(--win)"/><rect x="64" y="53" width="12" height="18" fill="var(--win)"/><rect x="64" y="117" width="12" height="18" fill="var(--win)"/><rect x="90" y="53" width="12" height="18" fill="var(--win)"/><rect x="90" y="85" width="12" height="18" fill="var(--win)"/><rect x="90" y="117" width="12" height="18" fill="var(--win)"/><rect x="176" y="119" width="12" height="18" fill="var(--win)"/><rect x="202" y="119" width="12" height="18" fill="var(--win)"/><rect x="310" y="57" width="12" height="18" fill="var(--win)"/><rect x="310" y="89" width="12" height="18" fill="var(--win)"/><rect x="336" y="121" width="12" height="18" fill="var(--win)"/><rect x="390" y="58" width="12" height="18" fill="var(--win)"/><rect x="390" y="90" width="12" height="18" fill="var(--win)"/><rect x="390" y="122" width="12" height="18" fill="var(--win)"/><rect x="416" y="58" width="12" height="18" fill="var(--win)"/><rect x="416" y="122" width="12" height="18" fill="var(--win)"/><rect x="442" y="122" width="12" height="18" fill="var(--win)"/><rect x="489" y="95" width="12" height="18" fill="var(--win)"/><rect x="515" y="95" width="12" height="18" fill="var(--win)"/><rect x="567" y="95" width="12" height="18" fill="var(--win)"/><rect x="600" y="75" width="12" height="18" fill="var(--win)"/><rect x="600" y="107" width="12" height="18" fill="var(--win)"/><rect x="626" y="107" width="12" height="18" fill="var(--win)"/><rect x="652" y="107" width="12" height="18" fill="var(--win)"/><rect x="678" y="75" width="12" height="18" fill="var(--win)"/><rect x="713" y="116" width="12" height="18" fill="var(--win)"/><rect x="739" y="52" width="12" height="18" fill="var(--win)"/><rect x="739" y="84" width="12" height="18" fill="var(--win)"/><rect x="765" y="84" width="12" height="18" fill="var(--win)"/><rect x="765" y="116" width="12" height="18" fill="var(--win)"/><rect x="793" y="117" width="12" height="18" fill="var(--win)"/><rect x="819" y="117" width="12" height="18" fill="var(--win)"/><rect x="874" y="100" width="12" height="18" fill="var(--win)"/><rect x="900" y="100" width="12" height="18" fill="var(--win)"/><rect x="952" y="100" width="12" height="18" fill="var(--win)"/><rect x="1016" y="103" width="12" height="18" fill="var(--win)"/><rect x="1094" y="71" width="12" height="18" fill="var(--win)"/><rect x="1094" y="103" width="12" height="18" fill="var(--win)"/><rect x="1145" y="51" width="12" height="18" fill="var(--win)"/><rect x="1145" y="115" width="12" height="18" fill="var(--win)"/><rect x="1171" y="51" width="12" height="18" fill="var(--win)"/><rect x="1171" y="115" width="12" height="18" fill="var(--win)"/><rect x="1197" y="51" width="12" height="18" fill="var(--win)"/><rect x="1197" y="83" width="12" height="18" fill="var(--win)"/><rect x="1197" y="115" width="12" height="18" fill="var(--win)"/><rect x="1223" y="83" width="12" height="18" fill="var(--win)"/><rect x="1249" y="51" width="12" height="18" fill="var(--win)"/><rect x="1249" y="83" width="12" height="18" fill="var(--win)"/><rect x="1330" y="107" width="12" height="18" fill="var(--win)"/><rect x="1356" y="107" width="12" height="18" fill="var(--win)"/><rect x="1450" y="100" width="12" height="18" fill="var(--win)"/><rect x="1554" y="100" width="12" height="18" fill="var(--win)"/><rect x="1580" y="100" width="12" height="18" fill="var(--win)"/><rect x="1613" y="118" width="12" height="18" fill="var(--win)"/><rect x="1639" y="118" width="12" height="18" fill="var(--win)"/><rect x="1691" y="118" width="12" height="18" fill="var(--win)"/><rect x="1747" y="92" width="12" height="18" fill="var(--win)"/><rect x="1773" y="92" width="12" height="18" fill="var(--win)"/><rect x="1773" y="124" width="12" height="18" fill="var(--win)"/><rect x="1825" y="92" width="12" height="18" fill="var(--win)"/><rect x="1825" y="124" width="12" height="18" fill="var(--win)"/><rect x="1877" y="46" width="12" height="18" fill="var(--win)"/><rect x="1877" y="78" width="12" height="18" fill="var(--win)"/><rect x="1903" y="78" width="12" height="18" fill="var(--win)"/><rect x="1903" y="110" width="12" height="18" fill="var(--win)"/><rect x="600" y="107" width="12" height="18" fill="#e00000"/></symbol></defs></svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.94" data-width="1920" data-height="1080">
+      <svg id="sky0" class="sky clip" data-start="0" data-duration="55.94" data-track-index="20" viewBox="0 0 1920 150"><use href="#sky"/></svg>
+      <section id="sc0" class="scene clip" data-start="0.0" data-duration="4.97" data-track-index="0">
+        
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><line x1="1500" y1="420" x2="1500" y2="130" stroke-width="12"/><line x1="1500" y1="130" x2="1440" y2="130" stroke-width="12"/><circle cx="1440" cy="140" r="16" fill="currentColor"/><polygon id="cone0" class="pv" points="1440,150 1330,420 1550,420" fill="currentColor" stroke="none" opacity="0.18"/><g transform="translate(300,420) scale(1.0,1.0)"><g id="f0" class="fig"><g transform="translate(0,-120)"><g id="f0-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="f0-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="f0-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="f0-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g></svg>
+        <div class="kicker" id="k0">A recap</div>
+        <div class="title" id="t0">JOHN WICK</div>
+        <div class="rule" id="r0"></div>
+        <div class="cap" id="c0">Retired hitman John Wick has left the life of violence behind.</div>
+        <div class="num" id="n0">01 / 12</div>
+      </section>
+      <section id="sc1" class="scene clip inv" data-start="4.97" data-duration="5.47" data-track-index="1">
+        <div class="abs bgw"></div><svg class="sky inv-sky" viewBox="0 0 1920 150"><use href="#sky"/></svg>
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(620,420) scale(1.0,1.0)"><g id="f1" class="fig"><g transform="translate(0,-120)"><g id="f1-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="f1-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="f1-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="f1-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(1010,420) scale(1.0,1.0)"><g id="d1" class="fig"><g transform="translate(-38,-52)"><g id="d1-l1" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><g transform="translate(-22,-52)"><g id="d1-l2" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><g transform="translate(24,-52)"><g id="d1-l3" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><g transform="translate(38,-52)"><g id="d1-l4" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><line x1="-44" y1="-62" x2="42" y2="-62" stroke-width="30"/><circle cx="62" cy="-86" r="20" fill="currentColor" stroke="none"/><polygon points="72,-84 100,-78 74,-70" fill="currentColor" stroke="none"/><polygon points="52,-100 40,-66 62,-88" fill="currentColor" stroke="none"/><g transform="translate(-46,-70)"><g id="d1-tail" class="limb"><line x1="0" y1="0" x2="-8" y2="-40" stroke-width="9"/></g></g></g></g><g transform="translate(1320,420)"><g id="box1" class="pv"><rect x="-50" y="-70" width="100" height="70" fill="currentColor" stroke="none"/><rect x="-8" y="-70" width="16" height="70" fill="#e00000" stroke="none"/><rect x="-50" y="-44" width="100" height="14" fill="#e00000" stroke="none"/></g></g></svg>
+        <div class="kicker" id="k1">Chapter one</div>
+        <div class="title" id="t1">A LAST GIFT</div>
+        <div class="rule" id="r1"></div>
+        <div class="cap" id="c1">When his wife Helen dies, her final gift is a beagle puppy named Daisy.</div>
+        <div class="num" id="n1">02 / 12</div>
+      </section>
+      <section id="sc2" class="scene clip" data-start="10.44" data-duration="4.59" data-track-index="0">
+        
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(520,420)"><g id="car2" class="pv"><rect x="-175" y="-78" width="350" height="48" rx="14" fill="currentColor" stroke="none"/><polygon points="-100,-76 -62,-122 70,-122 118,-76" fill="currentColor" stroke="none"/><polygon points="-80,-82 -52,-112 -4,-112 -4,-82" fill="var(--bgc)" stroke="none"/><polygon points="8,-82 8,-112 62,-112 94,-82" fill="var(--bgc)" stroke="none"/><circle cx="-105" cy="-30" r="34" fill="currentColor" stroke="var(--bgc)" stroke-width="7"/><circle cx="108" cy="-30" r="34" fill="currentColor" stroke="var(--bgc)" stroke-width="7"/><circle cx="-105" cy="-30" r="12" fill="var(--bgc)" stroke="none"/><circle cx="108" cy="-30" r="12" fill="var(--bgc)" stroke="none"/></g></g><g transform="translate(1900,420) scale(-1.0,1.0)"><g id="f2" class="fig"><g transform="translate(0,-120)"><g id="f2-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="f2-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="f2-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="f2-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g></svg>
+        <div class="kicker" id="k2">Chapter two</div>
+        <div class="title" id="t2">ENTER IOSEF</div>
+        <div class="rule" id="r2"></div>
+        <div class="cap" id="c2">Then a young gangster named Iosef spots John&#x27;s vintage Mustang.</div>
+        <div class="num" id="n2">03 / 12</div>
+      </section>
+      <section id="sc3" class="scene clip inv red" data-start="15.03" data-duration="4.57" data-track-index="1">
+        <div class="abs bgw"></div><svg class="sky inv-sky" viewBox="0 0 1920 150"><use href="#sky"/></svg>
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(200,420) scale(1.0,1.0)"><g id="d3" class="fig"><g transform="translate(-38,-52)"><g id="d3-l1" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><g transform="translate(-22,-52)"><g id="d3-l2" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><g transform="translate(24,-52)"><g id="d3-l3" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><g transform="translate(38,-52)"><g id="d3-l4" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><line x1="-44" y1="-62" x2="42" y2="-62" stroke-width="30"/><circle cx="62" cy="-86" r="20" fill="currentColor" stroke="none"/><polygon points="72,-84 100,-78 74,-70" fill="currentColor" stroke="none"/><polygon points="52,-100 40,-66 62,-88" fill="currentColor" stroke="none"/><g transform="translate(-46,-70)"><g id="d3-tail" class="limb"><line x1="0" y1="0" x2="-8" y2="-40" stroke-width="9"/></g></g></g></g><g transform="translate(620,420) scale(1.0,1.0)"><g id="f3" class="fig"><g transform="translate(0,-120)"><g id="f3-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="f3-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="f3-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="f3-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(1000,420) scale(-1.0,1.0)"><g id="i3" class="fig"><g transform="translate(0,-120)"><g id="i3-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="i3-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="i3-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="i3-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/><line x1="0" y1="70" x2="0" y2="200" stroke-width="16"/></g></g></g></g><circle id="ink30" class="pv" cx="700" cy="300" r="34" fill="#e00000" opacity="0"/><circle id="ink31" class="pv" cx="746" cy="282" r="18" fill="#e00000" opacity="0"/><circle id="ink32" class="pv" cx="656" cy="310" r="22" fill="#e00000" opacity="0"/><circle id="ink33" class="pv" cx="714" cy="340" r="14" fill="#e00000" opacity="0"/><circle id="ink34" class="pv" cx="682" cy="260" r="16" fill="#e00000" opacity="0"/><circle id="ink35" class="pv" cx="770" cy="324" r="10" fill="#e00000" opacity="0"/></svg>
+        <div class="kicker" id="k3">Chapter three</div>
+        <div class="title" id="t3">HE TOOK EVERYTHING</div>
+        <div class="rule" id="r3"></div>
+        <div class="cap" id="c3">He breaks in, beats John, steals the car, and kills the dog.</div>
+        <div class="num" id="n3">04 / 12</div>
+      </section>
+      <section id="sc4" class="scene clip" data-start="19.6" data-duration="5.29" data-track-index="0">
+        
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(1040,420) scale(-1.15,1.15)"><g id="v4" class="fig"><g transform="translate(0,-120)"><g id="v4-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="v4-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><ellipse cx="0" cy="-262" rx="48" ry="9" fill="currentColor" stroke="none"/><rect x="-26" y="-292" width="52" height="32" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="v4-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="v4-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(620,420) scale(0.82,0.82)"><g id="i4" class="fig"><g transform="translate(0,-120)"><g id="i4-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="i4-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="i4-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="i4-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g></svg>
+        <div class="kicker" id="k4">Chapter four</div>
+        <div class="title" id="t4">THE BOSS&#x27;S SON</div>
+        <div class="rule" id="r4"></div>
+        <div class="cap" id="c4">Iosef is the son of Viggo Tarasov, the crime boss John once served.</div>
+        <div class="num" id="n4">05 / 12</div>
+      </section>
+      <section id="sc5" class="scene clip" data-start="24.89" data-duration="4.06" data-track-index="1">
+        
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(820,420) scale(1.0,1.0)"><g id="f5" class="fig"><g transform="translate(0,-120)"><g id="f5-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="f5-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="f5-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="f5-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/><line x1="0" y1="70" x2="0" y2="190" stroke-width="9"/><polygon points="-22,190 22,190 14,232 -14,232" fill="currentColor" stroke="none"/></g></g></g></g><g transform="translate(1180,420)"><g id="mound5" class="pv"><polygon points="-110,0 0,-90 110,0" fill="currentColor" stroke="none"/></g></g><g transform="translate(1180,420)"><g id="chest5" class="pv"><rect x="-44" y="-130" width="88" height="46" fill="currentColor" stroke="none"/><rect x="-44" y="-130" width="88" height="10" fill="#e00000" stroke="none"/></g></g></svg>
+        <div class="kicker" id="k5">Chapter five</div>
+        <div class="title" id="t5">THE LEGEND RETURNS</div>
+        <div class="rule" id="r5"></div>
+        <div class="cap" id="c5">John digs up his old weapons. The legend is back.</div>
+        <div class="num" id="n5">06 / 12</div>
+      </section>
+      <section id="sc6" class="scene clip inv" data-start="28.95" data-duration="4.93" data-track-index="0">
+        <div class="abs bgw"></div><svg class="sky inv-sky" viewBox="0 0 1920 150"><use href="#sky"/></svg>
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(1500,420)"><rect x="-190" y="-340" width="380" height="340" fill="currentColor" stroke="none"/><rect x="-150" y="-300" width="40" height="52" fill="var(--bgc)" stroke="none"/><rect x="-150" y="-210" width="40" height="52" fill="var(--bgc)" stroke="none"/><rect x="-80" y="-300" width="40" height="52" fill="var(--bgc)" stroke="none"/><rect x="-80" y="-210" width="40" height="52" fill="var(--bgc)" stroke="none"/><rect x="30" y="-300" width="40" height="52" fill="var(--bgc)" stroke="none"/><rect x="30" y="-210" width="40" height="52" fill="var(--bgc)" stroke="none"/><rect x="100" y="-300" width="40" height="52" fill="var(--bgc)" stroke="none"/><rect x="100" y="-210" width="40" height="52" fill="var(--bgc)" stroke="none"/><rect x="-34" y="-110" width="68" height="110" fill="var(--bgc)" stroke="none"/><rect x="-120" y="-340" width="240" height="30" fill="#e00000" stroke="none"/></g><g transform="translate(200,420) scale(1.0,1.0)"><g id="f6" class="fig"><g transform="translate(0,-120)"><g id="f6-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="f6-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="f6-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="f6-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g></svg>
+        <div class="kicker" id="k6">Chapter six</div>
+        <div class="title" id="t6">THE CONTINENTAL</div>
+        <div class="rule" id="r6"></div>
+        <div class="cap" id="c6">He checks into the Continental, a hotel where assassins keep the peace.</div>
+        <div class="num" id="n6">07 / 12</div>
+      </section>
+      <section id="sc7" class="scene clip red" data-start="33.88" data-duration="3.72" data-track-index="1">
+        
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(960,420)"><g id="bag7" class="pv"><ellipse cx="0" cy="-70" rx="78" ry="70" fill="currentColor" stroke="none"/><polygon points="-26,-132 26,-132 14,-160 -14,-160" fill="currentColor" stroke="none"/><text x="0" y="-48" text-anchor="middle" font-size="100" fill="#e00000" stroke="none" font-family="League Gothic">$</text></g></g><g transform="translate(480,420) scale(1.0,1.0)"><g id="a7" class="fig"><g transform="translate(0,-120)"><g id="a7-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="a7-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="a7-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="a7-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(700,420) scale(1.1,1.1)"><g id="b7" class="fig"><g transform="translate(0,-120)"><g id="b7-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="b7-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><ellipse cx="0" cy="-262" rx="48" ry="9" fill="currentColor" stroke="none"/><rect x="-26" y="-292" width="52" height="32" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="b7-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="b7-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(1220,420) scale(-1.1,1.1)"><g id="g7" class="fig"><g transform="translate(0,-120)"><g id="g7-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="g7-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><ellipse cx="0" cy="-262" rx="48" ry="9" fill="currentColor" stroke="none"/><rect x="-26" y="-292" width="52" height="32" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="g7-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="g7-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(1440,420) scale(-1.0,1.0)"><g id="d7" class="fig"><g transform="translate(0,-120)"><g id="d7-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="d7-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="d7-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="d7-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><text id="dol70" class="pv" x="240" y="0" font-size="90" fill="#e00000" stroke="none" font-family="League Gothic" opacity="0">$</text><text id="dol71" class="pv" x="450" y="0" font-size="90" fill="#e00000" stroke="none" font-family="League Gothic" opacity="0">$</text><text id="dol72" class="pv" x="660" y="0" font-size="90" fill="#e00000" stroke="none" font-family="League Gothic" opacity="0">$</text><text id="dol73" class="pv" x="870" y="0" font-size="90" fill="#e00000" stroke="none" font-family="League Gothic" opacity="0">$</text><text id="dol74" class="pv" x="1080" y="0" font-size="90" fill="#e00000" stroke="none" font-family="League Gothic" opacity="0">$</text><text id="dol75" class="pv" x="1290" y="0" font-size="90" fill="#e00000" stroke="none" font-family="League Gothic" opacity="0">$</text><text id="dol76" class="pv" x="1500" y="0" font-size="90" fill="#e00000" stroke="none" font-family="League Gothic" opacity="0">$</text><text id="dol77" class="pv" x="1710" y="0" font-size="90" fill="#e00000" stroke="none" font-family="League Gothic" opacity="0">$</text></svg>
+        <div class="kicker" id="k7">Chapter seven</div>
+        <div class="title" id="t7">$2,000,000</div>
+        <div class="rule" id="r7"></div>
+        <div class="cap" id="c7">Viggo puts a two million dollar bounty on his head.</div>
+        <div class="num" id="n7">08 / 12</div>
+      </section>
+      <section id="sc8" class="scene clip inv" data-start="37.6" data-duration="4.29" data-track-index="0">
+        <div class="abs bgw"></div><svg class="sky inv-sky" viewBox="0 0 1920 150"><use href="#sky"/></svg>
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(960,420) scale(1.0,1.0)"><g id="j8" class="fig"><g transform="translate(0,-120)"><g id="j8-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="j8-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="j8-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="j8-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/><rect x="-8" y="92" width="16" height="48" rx="3" fill="currentColor"/><rect x="-8" y="92" width="26" height="14" rx="3" fill="currentColor"/></g></g></g></g><g transform="translate(-100,420) scale(1.0,1.0)"><g id="l8" class="fig"><g transform="translate(0,-120)"><g id="l8-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="l8-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="l8-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="l8-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(-300,420) scale(1.0,1.0)"><g id="m8" class="fig"><g transform="translate(0,-120)"><g id="m8-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="m8-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="m8-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="m8-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(2000,420) scale(-1.0,1.0)"><g id="q8" class="fig"><g transform="translate(0,-120)"><g id="q8-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="q8-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="q8-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="q8-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(2250,420) scale(-1.0,1.0)"><g id="s8" class="fig"><g transform="translate(0,-120)"><g id="s8-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="s8-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="s8-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="s8-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><polygon id="fl8a" class="pv" points="1100,214 1150,225 1100,236" fill="#e00000" stroke="none" opacity="0"/><polygon id="fl8b" class="pv" points="820,214 770,225 820,236" fill="#e00000" stroke="none" opacity="0"/></svg>
+        <div class="kicker" id="k8">Chapter eight</div>
+        <div class="title" id="t8">FEW SURVIVE</div>
+        <div class="rule" id="r8"></div>
+        <div class="cap" id="c8">Every killer in New York comes for him. Few of them survive.</div>
+        <div class="num" id="n8">09 / 12</div>
+      </section>
+      <section id="sc9" class="scene clip" data-start="41.89" data-duration="5.0" data-track-index="1">
+        
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="10"/><rect x="100" y="420" width="14" height="60" fill="currentColor" stroke="none"/><rect x="400" y="420" width="14" height="60" fill="currentColor" stroke="none"/><rect x="700" y="420" width="14" height="60" fill="currentColor" stroke="none"/><rect x="1000" y="420" width="14" height="60" fill="currentColor" stroke="none"/><rect x="1300" y="420" width="14" height="60" fill="currentColor" stroke="none"/><rect x="1600" y="420" width="14" height="60" fill="currentColor" stroke="none"/><g id="wave9" class="pv"><path d="M-100,438 q40,-12 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0" fill="none" stroke-width="4"/></g><rect x="200" y="320" width="100" height="100" fill="currentColor" stroke="none"/><rect x="1640" y="300" width="120" height="120" fill="currentColor" stroke="none"/><g transform="translate(620,420) scale(1.0,1.0)"><g id="j9" class="fig"><g transform="translate(0,-120)"><g id="j9-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="j9-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="j9-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="j9-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/><rect x="-8" y="92" width="16" height="48" rx="3" fill="currentColor"/><rect x="-8" y="92" width="26" height="14" rx="3" fill="currentColor"/></g></g></g></g><g transform="translate(1300,420) scale(-1.0,1.0)"><g id="v9" class="fig"><g transform="translate(0,-120)"><g id="v9-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="v9-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><ellipse cx="0" cy="-262" rx="48" ry="9" fill="currentColor" stroke="none"/><rect x="-26" y="-292" width="52" height="32" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="v9-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="v9-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/><rect x="-8" y="92" width="16" height="48" rx="3" fill="currentColor"/><rect x="-8" y="92" width="26" height="14" rx="3" fill="currentColor"/></g></g></g></g><polygon id="fl9a" class="pv" points="760,214 810,225 760,236" fill="#e00000" stroke="none" opacity="0"/><polygon id="fl9b" class="pv" points="1160,214 1110,225 1160,236" fill="#e00000" stroke="none" opacity="0"/></svg>
+        <div class="kicker" id="k9">Chapter nine</div>
+        <div class="title" id="t9">THE DOCKS</div>
+        <div class="rule" id="r9"></div>
+        <div class="cap" id="c9">John hunts down Iosef, then faces Viggo himself at the docks.</div>
+        <div class="num" id="n9">10 / 12</div>
+      </section>
+      <section id="sc10" class="scene clip inv" data-start="46.89" data-duration="5.1" data-track-index="0">
+        <div class="abs bgw"></div><svg class="sky inv-sky" viewBox="0 0 1920 150"><use href="#sky"/></svg>
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(1650,420)"><rect x="-130" y="-190" width="260" height="190" fill="currentColor" stroke="none"/><polygon points="-160,-190 0,-290 160,-190" fill="currentColor" stroke="none"/><rect x="-30" y="-110" width="60" height="110" fill="var(--bgc)" stroke="none"/><rect x="60" y="-150" width="46" height="46" fill="#e00000" stroke="none"/></g><g transform="translate(150,420) scale(1.0,1.0)"><g id="f10" class="fig"><g transform="translate(0,-120)"><g id="f10-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="f10-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="f10-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="f10-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g></g></g><g transform="translate(420,420) scale(1.0,1.0)"><g id="d10" class="fig"><g transform="translate(-38,-52)"><g id="d10-l1" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><g transform="translate(-22,-52)"><g id="d10-l2" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><g transform="translate(24,-52)"><g id="d10-l3" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><g transform="translate(38,-52)"><g id="d10-l4" class="limb"><line x1="0" y1="0" x2="0" y2="52" stroke-width="10"/></g></g><line x1="-44" y1="-62" x2="42" y2="-62" stroke-width="30"/><circle cx="62" cy="-86" r="20" fill="currentColor" stroke="none"/><polygon points="72,-84 100,-78 74,-70" fill="currentColor" stroke="none"/><polygon points="52,-100 40,-66 62,-88" fill="currentColor" stroke="none"/><g transform="translate(-46,-70)"><g id="d10-tail" class="limb"><line x1="0" y1="0" x2="-8" y2="-40" stroke-width="9"/></g></g></g></g></svg>
+        <div class="kicker" id="k10">Chapter ten</div>
+        <div class="title" id="t10">ONE MORE DOG</div>
+        <div class="rule" id="r10"></div>
+        <div class="cap" id="c10">Wounded but victorious, he adopts a new dog and finally goes home.</div>
+        <div class="num" id="n10">11 / 12</div>
+      </section>
+      <section id="sc11" class="scene clip" data-start="51.99" data-duration="3.95" data-track-index="1">
+        
+        <svg class="stage" viewBox="0 0 1920 440" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" data-layout-allow-overflow><circle id="moon11" class="pv" cx="960" cy="130" r="190" fill="#e00000" stroke="none"/><line x1="0" y1="422" x2="1920" y2="422" stroke-width="5"/><g transform="translate(960,420) scale(1.45,1.45)"><g id="f11" class="fig"><g transform="translate(0,-120)"><g id="f11-legL" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><g transform="translate(0,-120)"><g id="f11-legR" class="limb"><line x1="0" y1="0" x2="0" y2="120"/></g></g><line x1="0" y1="-120" x2="0" y2="-205" stroke-width="22"/><circle cx="0" cy="-240" r="30" fill="currentColor" stroke="none"/><g transform="translate(0,-195)"><g id="f11-armL" class="limb"><line x1="0" y1="0" x2="0" y2="95"/></g></g><g transform="translate(0,-195)"><g id="f11-armR" class="limb"><line x1="0" y1="0" x2="0" y2="95"/><rect x="-8" y="92" width="16" height="48" rx="3" fill="currentColor"/><rect x="-8" y="92" width="26" height="14" rx="3" fill="currentColor"/></g></g></g></g></svg>
+        <div class="kicker" id="k11">John Wick</div>
+        <div class="title" id="t11">DON&#x27;T SET HIM OFF</div>
+        <div class="rule" id="r11"></div>
+        <div class="cap" id="c11">John Wick. Don&#x27;t set him off.</div>
+        <div class="num" id="n11">12 / 12</div>
+      </section>
+      <div id="rain" class="abs clip" data-start="0" data-duration="55.94" data-track-index="21"></div>
+      <div id="slash" data-layout-allow-occlusion class="abs clip" data-start="0" data-duration="55.94" data-track-index="22"></div>
+      <div id="fade" class="abs clip" data-start="0" data-duration="55.94" data-track-index="23"></div>
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="55.94" data-track-index="30" data-volume="0.12"></audio>
+      <audio id="vo0" src="assets/vo-00.wav" data-start="0.45" data-duration="4.07" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo1" src="assets/vo-01.wav" data-start="5.42" data-duration="4.57" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo2" src="assets/vo-02.wav" data-start="10.89" data-duration="3.69" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo3" src="assets/vo-03.wav" data-start="15.48" data-duration="3.67" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo4" src="assets/vo-04.wav" data-start="20.05" data-duration="4.39" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo5" src="assets/vo-05.wav" data-start="25.34" data-duration="3.16" data-track-index="7" data-volume="1"></audio>
+      <audio id="vo6" src="assets/vo-06.wav" data-start="29.4" data-duration="4.03" data-track-index="8" data-volume="1"></audio>
+      <audio id="vo7" src="assets/vo-07.wav" data-start="34.33" data-duration="2.82" data-track-index="9" data-volume="1"></audio>
+      <audio id="vo8" src="assets/vo-08.wav" data-start="38.05" data-duration="3.39" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo9" src="assets/vo-09.wav" data-start="42.34" data-duration="4.1" data-track-index="11" data-volume="1"></audio>
+      <audio id="vo10" src="assets/vo-10.wav" data-start="47.34" data-duration="4.2" data-track-index="12" data-volume="1"></audio>
+      <audio id="vo11" src="assets/vo-11.wav" data-start="52.44" data-duration="1.75" data-track-index="13" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set(".limb, .pv, .fig", { transformOrigin: "0px 0px" }, 0);
+      tl.set("#rain", { y: 0 }, 0);
+      tl.to("#rain", { y: 270, duration: 0.3, ease: "none", repeat: 187 }, 0);
+      tl.set("#sc0", { opacity: 1 }, 0.0);
+      tl.fromTo("#k0", { opacity: 1, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 0.05);
+      tl.fromTo("#t0", { opacity: 1, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 0.1);
+      tl.set("#r0", { scaleX: 0, transformOrigin: "0% 50%" }, 0.0);
+      tl.to("#r0", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 0.45);
+      tl.fromTo("#c0", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 0.55);
+      tl.fromTo("#n0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+
+      tl.fromTo("#f0", {"x": 0}, {"x": 900, "duration": 4.37, "ease": "none"}, 0.0);
+      tl.fromTo("#f0-legL", {"rotation": -30}, {"rotation": 30, "yoyo": true, "repeat": 16, "duration": 0.257, "ease": "sine.inOut"}, 0.0);
+      tl.fromTo("#f0-legR", {"rotation": 30}, {"rotation": -30, "yoyo": true, "repeat": 16, "duration": 0.257, "ease": "sine.inOut"}, 0.0);
+      tl.fromTo("#f0-armL", {"rotation": 21.0}, {"rotation": -21.0, "yoyo": true, "repeat": 16, "duration": 0.257, "ease": "sine.inOut"}, 0.0);
+      tl.fromTo("#f0-armR", {"rotation": -21.0}, {"rotation": 21.0, "yoyo": true, "repeat": 16, "duration": 0.257, "ease": "sine.inOut"}, 0.0);
+      tl.set("#sc1", { opacity: 1 }, 4.97);
+      tl.fromTo("#k1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 5.02);
+      tl.fromTo("#t1", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 5.069999999999999);
+      tl.set("#r1", { scaleX: 0, transformOrigin: "0% 50%" }, 4.97);
+      tl.to("#r1", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 5.42);
+      tl.fromTo("#c1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 5.52);
+      tl.fromTo("#n1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.27);
+      tl.set("#slash", { x: 0 }, 4.97);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 4.97);
+      tl.fromTo("#d1", {"y": 0}, {"y": -36, "yoyo": true, "repeat": 7, "duration": 0.534, "ease": "sine.inOut"}, 5.57);
+      tl.fromTo("#d1-tail", {"rotation": -35}, {"rotation": 35, "yoyo": true, "repeat": 35, "duration": 0.119, "ease": "sine.inOut"}, 5.57);
+      tl.to("#f1-armR", {"rotation": -30, "duration": 0.5, "ease": "power2.inOut"}, 6.37);
+      tl.fromTo("#box1", {"scale": 0.2, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "steps(5)"}, 5.87);
+      tl.set("#sc2", { opacity: 1 }, 10.44);
+      tl.fromTo("#k2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 10.49);
+      tl.fromTo("#t2", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 10.54);
+      tl.set("#r2", { scaleX: 0, transformOrigin: "0% 50%" }, 10.44);
+      tl.to("#r2", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 10.889999999999999);
+      tl.fromTo("#c2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 10.99);
+      tl.fromTo("#n2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.74);
+      tl.set("#slash", { x: 0 }, 10.44);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 10.44);
+      tl.fromTo("#f2", {"x": 0}, {"x": 720, "duration": 2.6, "ease": "none"}, 10.64);
+      tl.fromTo("#f2-legL", {"rotation": -30}, {"rotation": 30, "yoyo": true, "repeat": 9, "duration": 0.26, "ease": "sine.inOut"}, 10.64);
+      tl.fromTo("#f2-legR", {"rotation": 30}, {"rotation": -30, "yoyo": true, "repeat": 9, "duration": 0.26, "ease": "sine.inOut"}, 10.64);
+      tl.fromTo("#f2-armL", {"rotation": 21.0}, {"rotation": -21.0, "yoyo": true, "repeat": 9, "duration": 0.26, "ease": "sine.inOut"}, 10.64);
+      tl.fromTo("#f2-armR", {"rotation": -21.0}, {"rotation": 21.0, "yoyo": true, "repeat": 9, "duration": 0.26, "ease": "sine.inOut"}, 10.64);
+      tl.to("#f2-legL", {"rotation": 0, "duration": 0.2, "ease": "power2.out"}, 13.26);
+      tl.to("#f2-legR", {"rotation": 0, "duration": 0.2, "ease": "power2.out"}, 13.26);
+      tl.to("#f2-armL", {"rotation": 0, "duration": 0.2, "ease": "power2.out"}, 13.26);
+      tl.to("#f2-armR", {"rotation": 0, "duration": 0.2, "ease": "power2.out"}, 13.26);
+      tl.to("#f2-armR", {"rotation": -95, "duration": 0.35, "ease": "power2.out"}, 13.44);
+      tl.set("#sc3", { opacity: 1 }, 15.03);
+      tl.fromTo("#k3", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 15.08);
+      tl.fromTo("#t3", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 15.129999999999999);
+      tl.set("#r3", { scaleX: 0, transformOrigin: "0% 50%" }, 15.03);
+      tl.to("#r3", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 15.479999999999999);
+      tl.fromTo("#c3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 15.58);
+      tl.fromTo("#n3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 15.33);
+      tl.set("#slash", { x: 0 }, 15.03);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 15.03);
+      tl.to("#i3-armR", {"rotation": -170, "duration": 0.5, "ease": "power2.out"}, 15.73);
+      tl.to("#i3-armR", {"rotation": -10, "duration": 0.12, "ease": "power4.in"}, 16.33);
+      tl.to("#f3", {"rotation": -86, "svgOrigin": "0 0", "duration": 0.35, "ease": "power2.in"}, 16.43);
+      tl.fromTo("#ink30", {"opacity":0}, {"opacity":1,"duration":0.08,"ease":"none"}, 16.48);
+      tl.fromTo("#ink31", {"opacity":0}, {"opacity":1,"duration":0.08,"ease":"none"}, 16.53);
+      tl.fromTo("#ink32", {"opacity":0}, {"opacity":1,"duration":0.08,"ease":"none"}, 16.58);
+      tl.fromTo("#ink33", {"opacity":0}, {"opacity":1,"duration":0.08,"ease":"none"}, 16.63);
+      tl.fromTo("#ink34", {"opacity":0}, {"opacity":1,"duration":0.08,"ease":"none"}, 16.68);
+      tl.fromTo("#ink35", {"opacity":0}, {"opacity":1,"duration":0.08,"ease":"none"}, 16.73);
+      tl.to("#d3", {"rotation": 84, "svgOrigin": "0 0", "duration": 0.4, "ease": "power2.in"}, 17.43);
+      tl.set("#sc4", { opacity: 1 }, 19.6);
+      tl.fromTo("#k4", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 19.650000000000002);
+      tl.fromTo("#t4", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 19.700000000000003);
+      tl.set("#r4", { scaleX: 0, transformOrigin: "0% 50%" }, 19.6);
+      tl.to("#r4", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 20.05);
+      tl.fromTo("#c4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 20.150000000000002);
+      tl.fromTo("#n4", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 19.900000000000002);
+      tl.set("#slash", { x: 0 }, 19.6);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 19.6);
+      tl.to("#v4-armR", {"rotation": -84, "duration": 0.4, "ease": "power2.out"}, 20.2);
+      tl.to("#i4", {"rotation": -9, "svgOrigin": "0 0", "duration": 0.3, "ease": "power2.out"}, 20.6);
+      tl.fromTo("#i4", {"x": 0}, {"x": -14, "yoyo": true, "repeat": 9, "duration": 0.08, "ease": "none"}, 21.1);
+      tl.set("#sc5", { opacity: 1 }, 24.89);
+      tl.fromTo("#k5", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 24.94);
+      tl.fromTo("#t5", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 24.990000000000002);
+      tl.set("#r5", { scaleX: 0, transformOrigin: "0% 50%" }, 24.89);
+      tl.to("#r5", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 25.34);
+      tl.fromTo("#c5", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 25.44);
+      tl.fromTo("#n5", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 25.19);
+      tl.set("#slash", { x: 0 }, 24.89);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 24.89);
+      tl.set("#mound5", {"scaleY": 0.1}, 24.89);
+      tl.fromTo("#f5-armR", {"rotation": -10}, {"rotation": 55, "yoyo": true, "repeat": 3, "duration": 0.615, "ease": "sine.inOut"}, 25.29);
+      tl.to("#mound5", {"scaleY": 1, "duration": 2.46, "ease": "none"}, 25.29);
+      tl.fromTo("#chest5", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": 0.5, "ease": "steps(5)"}, 27.85);
+      tl.set("#sc6", { opacity: 1 }, 28.95);
+      tl.fromTo("#k6", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 29.0);
+      tl.fromTo("#t6", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 29.05);
+      tl.set("#r6", { scaleX: 0, transformOrigin: "0% 50%" }, 28.95);
+      tl.to("#r6", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 29.4);
+      tl.fromTo("#c6", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 29.5);
+      tl.fromTo("#n6", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 29.25);
+      tl.set("#slash", { x: 0 }, 28.95);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 28.95);
+      tl.fromTo("#f6", {"x": 0}, {"x": 1300, "duration": 3.23, "ease": "none"}, 29.15);
+      tl.fromTo("#f6-legL", {"rotation": -30}, {"rotation": 30, "yoyo": true, "repeat": 11, "duration": 0.269, "ease": "sine.inOut"}, 29.15);
+      tl.fromTo("#f6-legR", {"rotation": 30}, {"rotation": -30, "yoyo": true, "repeat": 11, "duration": 0.269, "ease": "sine.inOut"}, 29.15);
+      tl.fromTo("#f6-armL", {"rotation": 21.0}, {"rotation": -21.0, "yoyo": true, "repeat": 11, "duration": 0.269, "ease": "sine.inOut"}, 29.15);
+      tl.fromTo("#f6-armR", {"rotation": -21.0}, {"rotation": 21.0, "yoyo": true, "repeat": 11, "duration": 0.269, "ease": "sine.inOut"}, 29.15);
+      tl.to("#f6", {"opacity": 0, "duration": 0.4, "ease": "none"}, 32.38);
+      tl.set("#sc7", { opacity: 1 }, 33.88);
+      tl.fromTo("#k7", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 33.93);
+      tl.fromTo("#t7", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 33.980000000000004);
+      tl.set("#r7", { scaleX: 0, transformOrigin: "0% 50%" }, 33.88);
+      tl.to("#r7", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 34.330000000000005);
+      tl.fromTo("#c7", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 34.43);
+      tl.fromTo("#n7", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 34.18);
+      tl.set("#slash", { x: 0 }, 33.88);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 33.88);
+      tl.to("#a7", {"rotation": 6, "svgOrigin": "0 0", "duration": 0.5, "ease": "power2.out"}, 34.68);
+      tl.to("#b7", {"rotation": 7, "svgOrigin": "0 0", "duration": 0.5, "ease": "power2.out"}, 34.68);
+      tl.to("#g7", {"rotation": 7, "svgOrigin": "0 0", "duration": 0.5, "ease": "power2.out"}, 34.68);
+      tl.to("#d7", {"rotation": 6, "svgOrigin": "0 0", "duration": 0.5, "ease": "power2.out"}, 34.68);
+      tl.fromTo("#bag7", {"scale": 0.2, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "steps(5)"}, 34.38);
+      tl.fromTo("#dol70", {"y": -40, "opacity": 1}, {"y": 440, "opacity": 1, "duration": 1.5, "ease": "none"}, 34.38);
+      tl.fromTo("#dol71", {"y": -40, "opacity": 1}, {"y": 440, "opacity": 1, "duration": 1.5, "ease": "none"}, 34.73);
+      tl.fromTo("#dol72", {"y": -40, "opacity": 1}, {"y": 440, "opacity": 1, "duration": 1.5, "ease": "none"}, 35.08);
+      tl.fromTo("#dol73", {"y": -40, "opacity": 1}, {"y": 440, "opacity": 1, "duration": 1.5, "ease": "none"}, 35.43);
+      tl.fromTo("#dol74", {"y": -40, "opacity": 1}, {"y": 440, "opacity": 1, "duration": 1.5, "ease": "none"}, 35.78);
+      tl.fromTo("#dol75", {"y": -40, "opacity": 1}, {"y": 440, "opacity": 1, "duration": 1.5, "ease": "none"}, 36.13);
+      tl.fromTo("#dol76", {"y": -40, "opacity": 1}, {"y": 440, "opacity": 1, "duration": 1.5, "ease": "none"}, 36.48);
+      tl.fromTo("#dol77", {"y": -40, "opacity": 1}, {"y": 440, "opacity": 1, "duration": 1.5, "ease": "none"}, 36.83);
+      tl.set("#sc8", { opacity: 1 }, 37.6);
+      tl.fromTo("#k8", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 37.65);
+      tl.fromTo("#t8", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 37.7);
+      tl.set("#r8", { scaleX: 0, transformOrigin: "0% 50%" }, 37.6);
+      tl.to("#r8", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 38.050000000000004);
+      tl.fromTo("#c8", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 38.15);
+      tl.fromTo("#n8", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 37.9);
+      tl.set("#slash", { x: 0 }, 37.6);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 37.6);
+      tl.to("#j8-armR", {"rotation": -90, "duration": 0.3, "ease": "power2.out"}, 38.0);
+      tl.fromTo("#q8", {"x": 0}, {"x": 640, "duration": 1.0, "ease": "none"}, 38.1);
+      tl.fromTo("#q8-legL", {"rotation": -35}, {"rotation": 35, "yoyo": true, "repeat": 3, "duration": 0.25, "ease": "sine.inOut"}, 38.1);
+      tl.fromTo("#q8-legR", {"rotation": 35}, {"rotation": -35, "yoyo": true, "repeat": 3, "duration": 0.25, "ease": "sine.inOut"}, 38.1);
+      tl.fromTo("#q8-armL", {"rotation": 24.5}, {"rotation": -24.5, "yoyo": true, "repeat": 3, "duration": 0.25, "ease": "sine.inOut"}, 38.1);
+      tl.fromTo("#q8-armR", {"rotation": -24.5}, {"rotation": 24.5, "yoyo": true, "repeat": 3, "duration": 0.25, "ease": "sine.inOut"}, 38.1);
+      tl.fromTo("#fl8a", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":5}, 39.05);
+      tl.to("#q8", {"rotation": -86, "svgOrigin": "640 0", "duration": 0.3, "ease": "power2.in"}, 39.15);
+      tl.fromTo("#s8", {"x": 0}, {"x": 880, "duration": 1.5, "ease": "none"}, 38.1);
+      tl.fromTo("#s8-legL", {"rotation": -35}, {"rotation": 35, "yoyo": true, "repeat": 5, "duration": 0.25, "ease": "sine.inOut"}, 38.1);
+      tl.fromTo("#s8-legR", {"rotation": 35}, {"rotation": -35, "yoyo": true, "repeat": 5, "duration": 0.25, "ease": "sine.inOut"}, 38.1);
+      tl.fromTo("#s8-armL", {"rotation": 24.5}, {"rotation": -24.5, "yoyo": true, "repeat": 5, "duration": 0.25, "ease": "sine.inOut"}, 38.1);
+      tl.fromTo("#s8-armR", {"rotation": -24.5}, {"rotation": 24.5, "yoyo": true, "repeat": 5, "duration": 0.25, "ease": "sine.inOut"}, 38.1);
+      tl.to("#s8", {"rotation": -86, "svgOrigin": "880 0", "duration": 0.3, "ease": "power2.in"}, 39.65);
+      tl.to("#j8", {"scaleX": -1, "svgOrigin": "0 0", "duration": 0.01, "ease": "none"}, 40.0);
+      tl.fromTo("#fl8b", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":5}, 40.1);
+      tl.fromTo("#l8", {"x": 0}, {"x": 700, "duration": 1.2, "ease": "none"}, 39.4);
+      tl.fromTo("#l8-legL", {"rotation": -35}, {"rotation": 35, "yoyo": true, "repeat": 4, "duration": 0.24, "ease": "sine.inOut"}, 39.4);
+      tl.fromTo("#l8-legR", {"rotation": 35}, {"rotation": -35, "yoyo": true, "repeat": 4, "duration": 0.24, "ease": "sine.inOut"}, 39.4);
+      tl.fromTo("#l8-armL", {"rotation": 24.5}, {"rotation": -24.5, "yoyo": true, "repeat": 4, "duration": 0.24, "ease": "sine.inOut"}, 39.4);
+      tl.fromTo("#l8-armR", {"rotation": -24.5}, {"rotation": 24.5, "yoyo": true, "repeat": 4, "duration": 0.24, "ease": "sine.inOut"}, 39.4);
+      tl.to("#l8", {"rotation": -86, "svgOrigin": "700 0", "duration": 0.3, "ease": "power2.in"}, 40.6);
+      tl.fromTo("#m8", {"x": 0}, {"x": 740, "duration": 1.4, "ease": "none"}, 39.6);
+      tl.fromTo("#m8-legL", {"rotation": -35}, {"rotation": 35, "yoyo": true, "repeat": 4, "duration": 0.28, "ease": "sine.inOut"}, 39.6);
+      tl.fromTo("#m8-legR", {"rotation": 35}, {"rotation": -35, "yoyo": true, "repeat": 4, "duration": 0.28, "ease": "sine.inOut"}, 39.6);
+      tl.fromTo("#m8-armL", {"rotation": 24.5}, {"rotation": -24.5, "yoyo": true, "repeat": 4, "duration": 0.28, "ease": "sine.inOut"}, 39.6);
+      tl.fromTo("#m8-armR", {"rotation": -24.5}, {"rotation": 24.5, "yoyo": true, "repeat": 4, "duration": 0.28, "ease": "sine.inOut"}, 39.6);
+      tl.fromTo("#fl8b", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":3}, 40.7);
+      tl.to("#m8", {"rotation": -86, "svgOrigin": "740 0", "duration": 0.3, "ease": "power2.in"}, 41.0);
+      tl.set("#sc9", { opacity: 1 }, 41.89);
+      tl.fromTo("#k9", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 41.94);
+      tl.fromTo("#t9", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 41.99);
+      tl.set("#r9", { scaleX: 0, transformOrigin: "0% 50%" }, 41.89);
+      tl.to("#r9", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 42.34);
+      tl.fromTo("#c9", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 42.44);
+      tl.fromTo("#n9", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 42.19);
+      tl.set("#slash", { x: 0 }, 41.89);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 41.89);
+      tl.fromTo("#wave9", {"x": 0}, {"x": -80, "yoyo": true, "repeat": 6, "duration": 0.8, "ease": "sine.inOut"}, 41.89);
+      tl.to("#j9-armR", {"rotation": -90, "duration": 0.3, "ease": "power2.out"}, 42.39);
+      tl.to("#v9-armR", {"rotation": -90, "duration": 0.3, "ease": "power2.out"}, 42.69);
+      tl.fromTo("#fl9b", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":5}, 43.69);
+      tl.fromTo("#fl9a", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":5}, 44.29);
+      tl.to("#j9", {"rotation": 8, "svgOrigin": "0 0", "duration": 0.4, "ease": "power2.out"}, 44.09);
+      tl.to("#v9", {"rotation": -86, "svgOrigin": "0 0", "duration": 0.35, "ease": "power2.in"}, 45.09);
+      tl.set("#sc10", { opacity: 1 }, 46.89);
+      tl.fromTo("#k10", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 46.94);
+      tl.fromTo("#t10", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 46.99);
+      tl.set("#r10", { scaleX: 0, transformOrigin: "0% 50%" }, 46.89);
+      tl.to("#r10", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 47.34);
+      tl.fromTo("#c10", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 47.44);
+      tl.fromTo("#n10", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 47.19);
+      tl.set("#slash", { x: 0 }, 46.89);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 46.89);
+      tl.fromTo("#f10", {"x": 0}, {"x": 1100, "duration": 4.3, "ease": "none"}, 47.09);
+      tl.fromTo("#f10-legL", {"rotation": -22}, {"rotation": 22, "yoyo": true, "repeat": 16, "duration": 0.253, "ease": "sine.inOut"}, 47.09);
+      tl.fromTo("#f10-legR", {"rotation": 22}, {"rotation": -22, "yoyo": true, "repeat": 16, "duration": 0.253, "ease": "sine.inOut"}, 47.09);
+      tl.fromTo("#f10-armL", {"rotation": 15.399999999999999}, {"rotation": -15.399999999999999, "yoyo": true, "repeat": 16, "duration": 0.253, "ease": "sine.inOut"}, 47.09);
+      tl.fromTo("#f10-armR", {"rotation": -15.399999999999999}, {"rotation": 15.399999999999999, "yoyo": true, "repeat": 16, "duration": 0.253, "ease": "sine.inOut"}, 47.09);
+      tl.fromTo("#d10", {"x": 0}, {"x": 1100, "duration": 4.3, "ease": "none"}, 47.09);
+      tl.fromTo("#d10-l1", {"rotation": -28}, {"rotation": 28, "yoyo": true, "repeat": 20, "duration": 0.205, "ease": "sine.inOut"}, 47.09);
+      tl.fromTo("#d10-l4", {"rotation": -28}, {"rotation": 28, "yoyo": true, "repeat": 20, "duration": 0.205, "ease": "sine.inOut"}, 47.09);
+      tl.fromTo("#d10-l2", {"rotation": 28}, {"rotation": -28, "yoyo": true, "repeat": 20, "duration": 0.205, "ease": "sine.inOut"}, 47.09);
+      tl.fromTo("#d10-l3", {"rotation": 28}, {"rotation": -28, "yoyo": true, "repeat": 20, "duration": 0.205, "ease": "sine.inOut"}, 47.09);
+      tl.fromTo("#d10-tail", {"rotation": -35}, {"rotation": 35, "yoyo": true, "repeat": 35, "duration": 0.119, "ease": "sine.inOut"}, 47.09);
+      tl.set("#sc11", { opacity: 1 }, 51.99);
+      tl.fromTo("#k11", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(4)" }, 52.04);
+      tl.fromTo("#t11", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "steps(5)" }, 52.09);
+      tl.set("#r11", { scaleX: 0, transformOrigin: "0% 50%" }, 51.99);
+      tl.to("#r11", { scaleX: 1, duration: 0.5, ease: "steps(8)" }, 52.440000000000005);
+      tl.fromTo("#c11", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "steps(5)" }, 52.54);
+      tl.fromTo("#n11", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 52.29);
+      tl.set("#slash", { x: 0 }, 51.99);
+      tl.to("#slash", { x: 2700, duration: 0.45, ease: "power2.in" }, 51.99);
+      tl.fromTo("#moon11", {"opacity": 0, "scale": 0.7}, {"opacity": 1, "scale": 1, "duration": 0.6, "ease": "steps(6)"}, 52.19);
+      tl.fromTo("#f11", {"scale": 1}, {"scale": 1.06, "svgOrigin": "0 0", "duration": 3.55, "ease": "none"}, 52.29);
+      tl.to("#f11-armR", {"rotation": 4, "duration": 0.4, "ease": "power2.out"}, 52.39);
+      tl.to("#fade", { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 55.14);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

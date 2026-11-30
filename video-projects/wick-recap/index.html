@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground:#07070a; --ink:#f2efe8; --gold:#d4af37; --red:#c1121f; --font-display:"Inter","Helvetica Neue",Arial,sans-serif; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--ground); }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:var(--font-display); color:var(--ink);
+        background: radial-gradient(1100px 650px at 50% 45%, #15151d 0%, var(--ground) 72%); }
+      .abs { position:absolute; }
+      #beam { left:-300px; top:0; width:260px; height:1080px; background:linear-gradient(90deg,transparent,rgba(193,18,31,.35),transparent); transform:skewX(-14deg); }
+      #bar1, #bar2 { left:0; width:1920px; height:90px; background:#000; }
+      #bar1 { top:0; } #bar2 { bottom:0; }
+      .scene { position:absolute; inset:0; opacity:0; }
+      .kicker { position:absolute; left:0; width:100%; top:300px; text-align:center; font-size:30px; font-weight:600; letter-spacing:0.5em; text-transform:uppercase; color:var(--gold); }
+      .title { position:absolute; left:160px; width:1600px; top:372px; text-align:center; font-size:128px; white-space:nowrap; font-weight:900; letter-spacing:-0.03em; line-height:1.05; text-transform:uppercase; }
+      .rule { position:absolute; left:660px; width:600px; top:640px; height:5px; background:linear-gradient(90deg,var(--red),var(--gold)); }
+      .cap { position:absolute; left:260px; width:1400px; top:690px; text-align:center; font-size:46px; font-weight:400; line-height:1.3; color:#d9d5cc; }
+      .num { position:absolute; right:120px; top:120px; font-size:28px; letter-spacing:0.2em; color:var(--gold); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.94" data-width="1920" data-height="1080">
+      <div id="beam" class="abs clip" data-start="0" data-duration="55.94" data-track-index="20"></div>
+      <section id="sc0" class="scene clip" data-start="0.0" data-duration="4.97" data-track-index="0">
+        <div class="kicker" id="k0">A recap</div>
+        <div class="title" id="t0">JOHN WICK</div>
+        <div class="rule" id="r0"></div>
+        <div class="cap" id="c0">Retired hitman John Wick has left the life of violence behind.</div>
+        <div class="num" id="n0">01 / 12</div>
+      </section>
+      <section id="sc1" class="scene clip" data-start="4.97" data-duration="5.47" data-track-index="1">
+        <div class="kicker" id="k1">Chapter one</div>
+        <div class="title" id="t1">A LAST GIFT</div>
+        <div class="rule" id="r1"></div>
+        <div class="cap" id="c1">When his wife Helen dies, her final gift is a beagle puppy named Daisy.</div>
+        <div class="num" id="n1">02 / 12</div>
+      </section>
+      <section id="sc2" class="scene clip" data-start="10.44" data-duration="4.59" data-track-index="0">
+        <div class="kicker" id="k2">Chapter two</div>
+        <div class="title" id="t2">ENTER IOSEF</div>
+        <div class="rule" id="r2"></div>
+        <div class="cap" id="c2">Then a young gangster named Iosef spots John&#x27;s vintage Mustang.</div>
+        <div class="num" id="n2">03 / 12</div>
+      </section>
+      <section id="sc3" class="scene clip" data-start="15.03" data-duration="4.57" data-track-index="1">
+        <div class="kicker" id="k3">Chapter three</div>
+        <div class="title" id="t3">HE TOOK EVERYTHING</div>
+        <div class="rule" id="r3"></div>
+        <div class="cap" id="c3">He breaks in, beats John, steals the car, and kills the dog.</div>
+        <div class="num" id="n3">04 / 12</div>
+      </section>
+      <section id="sc4" class="scene clip" data-start="19.6" data-duration="5.29" data-track-index="0">
+        <div class="kicker" id="k4">Chapter four</div>
+        <div class="title" id="t4">THE BOSS&#x27;S SON</div>
+        <div class="rule" id="r4"></div>
+        <div class="cap" id="c4">Iosef is the son of Viggo Tarasov, the crime boss John once served.</div>
+        <div class="num" id="n4">05 / 12</div>
+      </section>
+      <section id="sc5" class="scene clip" data-start="24.89" data-duration="4.06" data-track-index="1">
+        <div class="kicker" id="k5">Chapter five</div>
+        <div class="title" id="t5">THE LEGEND RETURNS</div>
+        <div class="rule" id="r5"></div>
+        <div class="cap" id="c5">John digs up his old weapons. The legend is back.</div>
+        <div class="num" id="n5">06 / 12</div>
+      </section>
+      <section id="sc6" class="scene clip" data-start="28.95" data-duration="4.93" data-track-index="0">
+        <div class="kicker" id="k6">Chapter six</div>
+        <div class="title" id="t6">THE CONTINENTAL</div>
+        <div class="rule" id="r6"></div>
+        <div class="cap" id="c6">He checks into the Continental, a hotel where assassins keep the peace.</div>
+        <div class="num" id="n6">07 / 12</div>
+      </section>
+      <section id="sc7" class="scene clip" data-start="33.88" data-duration="3.72" data-track-index="1">
+        <div class="kicker" id="k7">Chapter seven</div>
+        <div class="title" id="t7">$2,000,000</div>
+        <div class="rule" id="r7"></div>
+        <div class="cap" id="c7">Viggo puts a two million dollar bounty on his head.</div>
+        <div class="num" id="n7">08 / 12</div>
+      </section>
+      <section id="sc8" class="scene clip" data-start="37.6" data-duration="4.29" data-track-index="0">
+        <div class="kicker" id="k8">Chapter eight</div>
+        <div class="title" id="t8">FEW SURVIVE</div>
+        <div class="rule" id="r8"></div>
+        <div class="cap" id="c8">Every killer in New York comes for him. Few of them survive.</div>
+        <div class="num" id="n8">09 / 12</div>
+      </section>
+      <section id="sc9" class="scene clip" data-start="41.89" data-duration="5.0" data-track-index="1">
+        <div class="kicker" id="k9">Chapter nine</div>
+        <div class="title" id="t9">THE DOCKS</div>
+        <div class="rule" id="r9"></div>
+        <div class="cap" id="c9">John hunts down Iosef, then faces Viggo himself at the docks.</div>
+        <div class="num" id="n9">10 / 12</div>
+      </section>
+      <section id="sc10" class="scene clip" data-start="46.89" data-duration="5.1" data-track-index="0">
+        <div class="kicker" id="k10">Chapter ten</div>
+        <div class="title" id="t10">ONE MORE DOG</div>
+        <div class="rule" id="r10"></div>
+        <div class="cap" id="c10">Wounded but victorious, he adopts a new dog and finally goes home.</div>
+        <div class="num" id="n10">11 / 12</div>
+      </section>
+      <section id="sc11" class="scene clip" data-start="51.99" data-duration="3.95" data-track-index="1">
+        <div class="kicker" id="k11">John Wick</div>
+        <div class="title" id="t11">DON&#x27;T SET HIM OFF</div>
+        <div class="rule" id="r11"></div>
+        <div class="cap" id="c11">John Wick. Don&#x27;t set him off.</div>
+        <div class="num" id="n11">12 / 12</div>
+      </section>
+      <div id="bar1" class="abs clip" data-start="0" data-duration="55.94" data-track-index="21"></div>
+      <div id="bar2" class="abs clip" data-start="0" data-duration="55.94" data-track-index="22"></div>
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="55.94" data-track-index="30" data-volume="0.12"></audio>
+      <audio id="vo0" src="assets/vo-00.wav" data-start="0.45" data-duration="4.07" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo1" src="assets/vo-01.wav" data-start="5.42" data-duration="4.57" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo2" src="assets/vo-02.wav" data-start="10.89" data-duration="3.69" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo3" src="assets/vo-03.wav" data-start="15.48" data-duration="3.67" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo4" src="assets/vo-04.wav" data-start="20.05" data-duration="4.39" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo5" src="assets/vo-05.wav" data-start="25.34" data-duration="3.16" data-track-index="7" data-volume="1"></audio>
+      <audio id="vo6" src="assets/vo-06.wav" data-start="29.4" data-duration="4.03" data-track-index="8" data-volume="1"></audio>
+      <audio id="vo7" src="assets/vo-07.wav" data-start="34.33" data-duration="2.82" data-track-index="9" data-volume="1"></audio>
+      <audio id="vo8" src="assets/vo-08.wav" data-start="38.05" data-duration="3.39" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo9" src="assets/vo-09.wav" data-start="42.34" data-duration="4.1" data-track-index="11" data-volume="1"></audio>
+      <audio id="vo10" src="assets/vo-10.wav" data-start="47.34" data-duration="4.2" data-track-index="12" data-volume="1"></audio>
+      <audio id="vo11" src="assets/vo-11.wav" data-start="52.44" data-duration="1.75" data-track-index="13" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#sc0", { opacity: 1 }, 0.0);
+      tl.fromTo("#k0", { opacity: 1, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.05);
+      tl.fromTo("#t0", { opacity: 1, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 0.1);
+      tl.set("#r0", { scaleX: 0, transformOrigin: "50% 50%" }, 0.0);
+      tl.to("#r0", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 0.5);
+      tl.fromTo("#c0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.55);
+      tl.fromTo("#n0", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 0.3);
+      tl.to("#sc0", { opacity: 0, duration: 0.35, ease: "power1.in" }, 4.62);
+      tl.set("#sc1", { opacity: 1 }, 4.97);
+      tl.fromTo("#k1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.02);
+      tl.fromTo("#t1", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 5.069999999999999);
+      tl.set("#r1", { scaleX: 0, transformOrigin: "50% 50%" }, 4.97);
+      tl.to("#r1", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 5.47);
+      tl.fromTo("#c1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 5.52);
+      tl.fromTo("#n1", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 5.27);
+      tl.to("#sc1", { opacity: 0, duration: 0.35, ease: "power1.in" }, 10.09);
+      tl.set("#sc2", { opacity: 1 }, 10.44);
+      tl.fromTo("#k2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 10.49);
+      tl.fromTo("#t2", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 10.54);
+      tl.set("#r2", { scaleX: 0, transformOrigin: "50% 50%" }, 10.44);
+      tl.to("#r2", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 10.94);
+      tl.fromTo("#c2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 10.99);
+      tl.fromTo("#n2", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 10.74);
+      tl.to("#sc2", { opacity: 0, duration: 0.35, ease: "power1.in" }, 14.68);
+      tl.set("#sc3", { opacity: 1 }, 15.03);
+      tl.fromTo("#k3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 15.08);
+      tl.fromTo("#t3", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 15.129999999999999);
+      tl.set("#r3", { scaleX: 0, transformOrigin: "50% 50%" }, 15.03);
+      tl.to("#r3", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 15.53);
+      tl.fromTo("#c3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 15.58);
+      tl.fromTo("#n3", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 15.33);
+      tl.to("#sc3", { opacity: 0, duration: 0.35, ease: "power1.in" }, 19.25);
+      tl.set("#sc4", { opacity: 1 }, 19.6);
+      tl.fromTo("#k4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 19.650000000000002);
+      tl.fromTo("#t4", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 19.700000000000003);
+      tl.set("#r4", { scaleX: 0, transformOrigin: "50% 50%" }, 19.6);
+      tl.to("#r4", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 20.1);
+      tl.fromTo("#c4", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 20.150000000000002);
+      tl.fromTo("#n4", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 19.900000000000002);
+      tl.to("#sc4", { opacity: 0, duration: 0.35, ease: "power1.in" }, 24.54);
+      tl.set("#sc5", { opacity: 1 }, 24.89);
+      tl.fromTo("#k5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 24.94);
+      tl.fromTo("#t5", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 24.990000000000002);
+      tl.set("#r5", { scaleX: 0, transformOrigin: "50% 50%" }, 24.89);
+      tl.to("#r5", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 25.39);
+      tl.fromTo("#c5", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 25.44);
+      tl.fromTo("#n5", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 25.19);
+      tl.to("#sc5", { opacity: 0, duration: 0.35, ease: "power1.in" }, 28.6);
+      tl.set("#sc6", { opacity: 1 }, 28.95);
+      tl.fromTo("#k6", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 29.0);
+      tl.fromTo("#t6", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 29.05);
+      tl.set("#r6", { scaleX: 0, transformOrigin: "50% 50%" }, 28.95);
+      tl.to("#r6", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 29.45);
+      tl.fromTo("#c6", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 29.5);
+      tl.fromTo("#n6", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 29.25);
+      tl.to("#sc6", { opacity: 0, duration: 0.35, ease: "power1.in" }, 33.53);
+      tl.set("#sc7", { opacity: 1 }, 33.88);
+      tl.fromTo("#k7", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 33.93);
+      tl.fromTo("#t7", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 33.980000000000004);
+      tl.set("#r7", { scaleX: 0, transformOrigin: "50% 50%" }, 33.88);
+      tl.to("#r7", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 34.38);
+      tl.fromTo("#c7", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 34.43);
+      tl.fromTo("#n7", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 34.18);
+      tl.to("#sc7", { opacity: 0, duration: 0.35, ease: "power1.in" }, 37.25);
+      tl.set("#sc8", { opacity: 1 }, 37.6);
+      tl.fromTo("#k8", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 37.65);
+      tl.fromTo("#t8", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 37.7);
+      tl.set("#r8", { scaleX: 0, transformOrigin: "50% 50%" }, 37.6);
+      tl.to("#r8", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 38.1);
+      tl.fromTo("#c8", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 38.15);
+      tl.fromTo("#n8", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 37.9);
+      tl.to("#sc8", { opacity: 0, duration: 0.35, ease: "power1.in" }, 41.54);
+      tl.set("#sc9", { opacity: 1 }, 41.89);
+      tl.fromTo("#k9", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 41.94);
+      tl.fromTo("#t9", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 41.99);
+      tl.set("#r9", { scaleX: 0, transformOrigin: "50% 50%" }, 41.89);
+      tl.to("#r9", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 42.39);
+      tl.fromTo("#c9", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 42.44);
+      tl.fromTo("#n9", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 42.19);
+      tl.to("#sc9", { opacity: 0, duration: 0.35, ease: "power1.in" }, 46.54);
+      tl.set("#sc10", { opacity: 1 }, 46.89);
+      tl.fromTo("#k10", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 46.94);
+      tl.fromTo("#t10", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 46.99);
+      tl.set("#r10", { scaleX: 0, transformOrigin: "50% 50%" }, 46.89);
+      tl.to("#r10", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 47.39);
+      tl.fromTo("#c10", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 47.44);
+      tl.fromTo("#n10", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 47.19);
+      tl.to("#sc10", { opacity: 0, duration: 0.35, ease: "power1.in" }, 51.64);
+      tl.set("#sc11", { opacity: 1 }, 51.99);
+      tl.fromTo("#k11", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 52.04);
+      tl.fromTo("#t11", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 52.09);
+      tl.set("#r11", { scaleX: 0, transformOrigin: "50% 50%" }, 51.99);
+      tl.to("#r11", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 52.49);
+      tl.fromTo("#c11", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 52.54);
+      tl.fromTo("#n11", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 52.29);
+      
+      tl.to("#c0", { y: -10, duration: 3.72, ease: "none" }, 1.25);
+      tl.to("#r0", { opacity: 0.75, duration: 4.97, ease: "none" }, 0.5);
+      tl.to("#c1", { y: -10, duration: 4.22, ease: "none" }, 6.22);
+      tl.to("#r1", { opacity: 0.75, duration: 5.47, ease: "none" }, 5.47);
+      tl.to("#c2", { y: -10, duration: 3.34, ease: "none" }, 11.69);
+      tl.to("#r2", { opacity: 0.75, duration: 4.59, ease: "none" }, 10.94);
+      tl.to("#c3", { y: -10, duration: 3.32, ease: "none" }, 16.28);
+      tl.to("#r3", { opacity: 0.75, duration: 4.57, ease: "none" }, 15.53);
+      tl.to("#c4", { y: -10, duration: 4.04, ease: "none" }, 20.85);
+      tl.to("#r4", { opacity: 0.75, duration: 5.29, ease: "none" }, 20.1);
+      tl.to("#c5", { y: -10, duration: 2.81, ease: "none" }, 26.14);
+      tl.to("#r5", { opacity: 0.75, duration: 4.06, ease: "none" }, 25.39);
+      tl.to("#c6", { y: -10, duration: 3.68, ease: "none" }, 30.2);
+      tl.to("#r6", { opacity: 0.75, duration: 4.93, ease: "none" }, 29.45);
+      tl.to("#c7", { y: -10, duration: 2.47, ease: "none" }, 35.13);
+      tl.to("#r7", { opacity: 0.75, duration: 3.72, ease: "none" }, 34.38);
+      tl.to("#c8", { y: -10, duration: 3.04, ease: "none" }, 38.85);
+      tl.to("#r8", { opacity: 0.75, duration: 4.29, ease: "none" }, 38.1);
+      tl.to("#c9", { y: -10, duration: 3.75, ease: "none" }, 43.14);
+      tl.to("#r9", { opacity: 0.75, duration: 5.0, ease: "none" }, 42.39);
+      tl.to("#c10", { y: -10, duration: 3.85, ease: "none" }, 48.14);
+      tl.to("#r10", { opacity: 0.75, duration: 5.1, ease: "none" }, 47.39);
+      tl.to("#c11", { y: -10, duration: 2.7, ease: "none" }, 53.24);
+      tl.to("#r11", { opacity: 0.75, duration: 3.95, ease: "none" }, 52.49);
+      // slow red light sweep once per scene change
+      tl.set("#beam", { x: 0 }, 0.0);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 0.0);
+      tl.set("#beam", { x: 0 }, 4.97);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 4.97);
+      tl.set("#beam", { x: 0 }, 10.44);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 10.44);
+      tl.set("#beam", { x: 0 }, 15.03);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 15.03);
+      tl.set("#beam", { x: 0 }, 19.6);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 19.6);
+      tl.set("#beam", { x: 0 }, 24.89);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 24.89);
+      tl.set("#beam", { x: 0 }, 28.95);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 28.95);
+      tl.set("#beam", { x: 0 }, 33.88);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 33.88);
+      tl.set("#beam", { x: 0 }, 37.6);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 37.6);
+      tl.set("#beam", { x: 0 }, 41.89);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 41.89);
+      tl.set("#beam", { x: 0 }, 46.89);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 46.89);
+      tl.set("#beam", { x: 0 }, 51.99);
+      tl.to("#beam", { x: 2500, duration: 1.1, ease: "power2.inOut" }, 51.99);
+      tl.to("#root", { opacity: 0, duration: 0.8, ease: "power1.inOut" }, 55.14);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

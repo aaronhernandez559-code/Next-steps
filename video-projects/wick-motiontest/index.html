@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --red:#e00000; --font-body:"Inter","Helvetica Neue",Arial,sans-serif; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#000; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; color:#fff; font-family:var(--font-body);
+        background: radial-gradient(1300px 800px at 50% 40%, #34343a 0%, #17171a 55%, #050506 100%); }
+      .abs { position:absolute; }
+      .c1{fill:#ececec} .c2{fill:#b4b4b4} .c3{fill:#7c7c7c} .c4{fill:#4a4a4c} .c5{fill:#262628} .c6{fill:#101011}
+      .cr{fill:#e00000} .crd{fill:#8c0a0a} .c7{fill:#4a0808} .c8{fill:#a50d0d}
+      .fig polygon, .pv polygon, .shard polygon { stroke:rgba(255,255,255,0.3); stroke-width:1.4; stroke-linejoin:round; }
+      .stage { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+      #tag { left:0; width:100%; top:56px; text-align:center; font-size:32px; font-weight:800; letter-spacing:0.45em; text-transform:uppercase; color:var(--red); text-shadow:0 2px 14px rgba(0,0,0,0.9); }
+      .lab { left:160px; width:1600px; top:930px; text-align:center; font-size:44px; font-weight:700; line-height:1.3; text-shadow:0 2px 14px rgba(0,0,0,0.95); }
+      #vig { inset:0; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.78) 100%); }
+      #fade { inset:0; background:#000; opacity:0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.0" data-width="1920" data-height="1080">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <radialGradient id="glowR"><stop offset="0" stop-color="#ff1a1a" stop-opacity="0.75"/><stop offset="0.45" stop-color="#e00000" stop-opacity="0.28"/><stop offset="1" stop-color="#e00000" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glowW"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.12"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+      </defs></svg>
+      <svg class="stage clip" data-start="0" data-duration="10.0" data-track-index="0" viewBox="0 0 1920 1080" data-layout-allow-overflow><g id="shake"><g id="cam"><polygon points="-20.0,860.0 -20.0,467.0 108.0,627.0 200.0,617.0 314.0,634.0 398.0,450.0 562.0,442.0 716.0,482.0 808.0,366.0 828.0,475.0 896.0,384.0 916.0,524.0 1066.0,643.0 1162.0,548.0 1303.0,632.0 1401.0,423.0 1421.0,593.0 1486.0,417.0 1506.0,531.0 1594.0,574.0 1664.0,343.0 1684.0,600.0 1784.0,634.0 1935.0,529.0 1960.0,860.0" class="c5" opacity="0.9"/><polygon points="-20.0,860.0 -20.0,613.0 107.0,589.0 127.0,729.0 288.0,751.0 401.0,687.0 540.0,692.0 671.0,615.0 753.0,766.0 878.0,780.0 1039.0,731.0 1172.0,665.0 1240.0,584.0 1260.0,683.0 1331.0,545.0 1351.0,780.0 1490.0,516.0 1510.0,752.0 1608.0,734.0 1737.0,582.0 1757.0,691.0 1869.0,776.0 1953.0,734.0 1960.0,860.0" class="c6" opacity="1"/><polygon points="-60.0,856.0 171.0,856.0 159.0,880.0 -48.0,880.0" class="c4" /><polygon points="-48.0,880.0 159.0,880.0 147.0,1090.0 -36.0,1090.0" class="c5" /><line x1="-60" y1="856" x2="171" y2="856" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><polygon points="174.0,855.0 370.0,855.0 358.0,879.0 186.0,879.0" class="c4" /><polygon points="186.0,879.0 358.0,879.0 346.0,1090.0 198.0,1090.0" class="c6" /><line x1="174" y1="855" x2="370" y2="855" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><polygon points="376.0,855.0 634.0,855.0 622.0,879.0 388.0,879.0" class="c4" /><polygon points="388.0,879.0 622.0,879.0 610.0,1090.0 400.0,1090.0" class="c5" /><line x1="376" y1="855" x2="634" y2="855" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><polygon points="636.0,862.0 833.0,862.0 821.0,886.0 648.0,886.0" class="c4" /><polygon points="648.0,886.0 821.0,886.0 809.0,1090.0 660.0,1090.0" class="c6" /><line x1="636" y1="862" x2="833" y2="862" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><polygon points="834.0,855.0 1028.0,855.0 1016.0,879.0 846.0,879.0" class="c4" /><polygon points="846.0,879.0 1016.0,879.0 1004.0,1090.0 858.0,1090.0" class="c5" /><line x1="834" y1="855" x2="1028" y2="855" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><polygon points="1031.0,855.0 1274.0,855.0 1262.0,879.0 1043.0,879.0" class="c4" /><polygon points="1043.0,879.0 1262.0,879.0 1250.0,1090.0 1055.0,1090.0" class="c6" /><line x1="1031" y1="855" x2="1274" y2="855" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><polygon points="1275.0,862.0 1476.0,862.0 1464.0,886.0 1287.0,886.0" class="c4" /><polygon points="1287.0,886.0 1464.0,886.0 1452.0,1090.0 1299.0,1090.0" class="c5" /><line x1="1275" y1="862" x2="1476" y2="862" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><polygon points="1479.0,863.0 1676.0,863.0 1664.0,887.0 1491.0,887.0" class="c4" /><polygon points="1491.0,887.0 1664.0,887.0 1652.0,1090.0 1503.0,1090.0" class="c6" /><line x1="1479" y1="863" x2="1676" y2="863" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><polygon points="1676.0,864.0 1894.0,864.0 1882.0,888.0 1688.0,888.0" class="c4" /><polygon points="1688.0,888.0 1882.0,888.0 1870.0,1090.0 1700.0,1090.0" class="c5" /><line x1="1676" y1="864" x2="1894" y2="864" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><polygon points="1899.0,863.0 2096.0,863.0 2084.0,887.0 1911.0,887.0" class="c4" /><polygon points="1911.0,887.0 2084.0,887.0 2072.0,1090.0 1923.0,1090.0" class="c6" /><line x1="1899" y1="863" x2="2096" y2="863" stroke="#c9c9c9" stroke-width="2" opacity="0.55"/><g transform="translate(1676,380)"><g id="sh0_0" class="shard"><polygon points="0.0,0.0 26.2,41.1 -24.5,37.4" class="c3" /><polygon points="0.0,0.0 -24.5,37.4 -37.3,27.6" class="c4" /><polygon points="0.0,0.0 -37.3,27.6 -45.0,-24.8" class="c5" /><polygon points="0.0,0.0 -45.0,-24.8 25.5,-49.9" class="c2" /><polygon points="0.0,0.0 25.5,-49.9 26.2,41.1" class="c3" /></g></g><g transform="translate(1648,707)"><g id="sh0_1" class="shard"><polygon points="0.0,0.0 44.5,5.7 56.5,21.8" class="crd" /><polygon points="0.0,0.0 56.5,21.8 -61.5,-3.4" class="c4" /><polygon points="0.0,0.0 -61.5,-3.4 -56.9,-26.0" class="crd" /><polygon points="0.0,0.0 -56.9,-26.0 15.8,-41.3" class="c2" /><polygon points="0.0,0.0 15.8,-41.3 44.5,5.7" class="crd" /></g></g><g transform="translate(1727,407)"><g id="sh0_2" class="shard"><polygon points="0.0,0.0 -25.1,-55.8 -22.2,-47.4" class="c3" /><polygon points="0.0,0.0 -22.2,-47.4 -27.2,-49.2" class="c4" /><polygon points="0.0,0.0 -27.2,-49.2 38.3,-40.6" class="c5" /><polygon points="0.0,0.0 38.3,-40.6 49.1,-36.6" class="c2" /><polygon points="0.0,0.0 49.1,-36.6 -25.1,-55.8" class="c3" /></g></g><g transform="translate(85,393)"><g id="sh0_3" class="shard"><polygon points="0.0,0.0 -2.7,31.2 -25.2,22.2" class="c3" /><polygon points="0.0,0.0 -25.2,22.2 -37.8,-26.0" class="c4" /><polygon points="0.0,0.0 -37.8,-26.0 -21.0,-26.9" class="c5" /><polygon points="0.0,0.0 -21.0,-26.9 -18.1,-35.9" class="c2" /><polygon points="0.0,0.0 -18.1,-35.9 -2.7,31.2" class="c3" /></g></g><g transform="translate(1846,424)"><g id="sh0_4" class="shard"><polygon points="0.0,0.0 -31.6,26.9 -41.2,1.8" class="c3" /><polygon points="0.0,0.0 -41.2,1.8 -41.8,-3.4" class="c4" /><polygon points="0.0,0.0 -41.8,-3.4 -14.8,-44.5" class="c5" /><polygon points="0.0,0.0 -14.8,-44.5 47.2,-2.2" class="c2" /><polygon points="0.0,0.0 47.2,-2.2 -31.6,26.9" class="c3" /></g></g><g transform="translate(1707,554)"><g id="sh0_5" class="shard"><polygon points="0.0,0.0 -38.9,42.2 -42.3,-33.6" class="c3" /><polygon points="0.0,0.0 -42.3,-33.6 -25.3,-40.5" class="c4" /><polygon points="0.0,0.0 -25.3,-40.5 44.8,-37.0" class="c5" /><polygon points="0.0,0.0 44.8,-37.0 59.6,-21.5" class="c2" /><polygon points="0.0,0.0 59.6,-21.5 -38.9,42.2" class="c3" /></g></g><circle id=" moonglow" cx="960" cy="520" r="560" fill="url(#glowR)" opacity="0.0"/><g id="moon" opacity="0"><polygon points="960.0,520.0 1124.5,615.0 960.0,710.0" class="crd" /><polygon points="960.0,520.0 960.0,710.0 795.5,615.0" class="cr" /><polygon points="960.0,520.0 795.5,615.0 795.5,425.0" class="crd" /><polygon points="960.0,520.0 795.5,425.0 960.0,330.0" class="cr" /><polygon points="960.0,520.0 960.0,330.0 1124.5,425.0" class="crd" /><polygon points="960.0,520.0 1124.5,425.0 1124.5,615.0" class="cr" /></g><g transform="translate(220,860) scale(1.55,1.55)"><g id="w" class="fig"><g transform="translate(0,-170)"><g id="w-thB" class="limb"><polygon points="-23.0,0.0 0.0,0.0 0.0,85.0 -15.5,85.0" class="c8" /><polygon points="0.0,0.0 23.0,0.0 19.2,42.5 0.0,42.5" class="c7" /><polygon points="0.0,42.5 19.2,42.5 15.5,85.0 0.0,85.0" class="c6" /><g transform="translate(0,85)"><g id="w-shB" class="limb"><polygon points="-15.0,0.0 0.0,0.0 0.0,85.0 -11.0,85.0" class="c8" /><polygon points="0.0,0.0 15.0,0.0 13.0,42.5 0.0,42.5" class="c7" /><polygon points="0.0,42.5 13.0,42.5 11.0,85.0 0.0,85.0" class="c6" /><polygon points="-12.0,64.0 12.0,64.0 15.0,77.0 46.0,84.0 46.0,88.0 -15.0,88.0" class="c6" /><polygon points="-12.0,64.0 0.0,64.0 0.0,88.0 -15.0,88.0" class="c5" /></g></g></g></g><g transform="translate(0,-170)"><g id="w-tor" class="limb"><g transform="translate(0,-93)"><g id="w-uaB" class="limb"><polygon points="20.3,8.4 8.5,20.3 -8.4,20.3 -20.3,8.5 -20.3,-8.4 -8.5,-20.3 8.4,-20.3 20.3,-8.5" class="c7" /><polygon points="12.0,4.9 5.0,12.0 -4.9,12.0 -12.0,5.0 -12.0,-4.9 -5.0,-12.0 4.9,-12.0 12.0,-5.0" class="c8" /><polygon points="-17.0,0.0 0.0,0.0 0.0,62.0 -13.0,62.0" class="c8" /><polygon points="0.0,0.0 17.0,0.0 15.0,31.0 0.0,31.0" class="c7" /><polygon points="0.0,31.0 15.0,31.0 13.0,62.0 0.0,62.0" class="c6" /><g transform="translate(0,60)"><g id="w-faB" class="limb"><polygon points="-12.5,0.0 0.0,0.0 0.0,58.0 -9.0,58.0" class="c8" /><polygon points="0.0,0.0 12.5,0.0 10.8,29.0 0.0,29.0" class="c7" /><polygon points="0.0,29.0 10.8,29.0 9.0,58.0 0.0,58.0" class="c6" /><polygon points="12.0,64.0 6.0,74.4 -6.0,74.4 -12.0,64.0 -6.0,53.6 6.0,53.6" class="c3" /></g></g></g></g><polygon points="-28.0,0.0 -31.0,-30.0 -38.0,-62.0 -35.0,-86.0 -14.0,-104.0 -2.0,-96.0 -2.0,-48.0 2.0,0.0" class="c6" /><polygon points="-2.0,-96.0 12.0,-104.0 30.0,-92.0 39.0,-68.0 6.0,-58.0 -2.0,-48.0" class="c4" /><polygon points="6.0,-58.0 39.0,-68.0 35.0,-40.0 27.0,-12.0 30.0,0.0 2.0,0.0 -2.0,-48.0" class="c5" /><polygon points="-30.0,-4.0 32.0,-4.0 30.0,30.0 -28.0,30.0" class="c6" /><polygon points="-30.0,-4.0 2.0,-4.0 2.0,30.0 -28.0,30.0" class="c5" /><polygon points="10.0,-102.0 30.0,-92.0 20.0,-62.0 12.0,-70.0" class="c1" /><polygon points="18.0,-88.0 25.0,-84.0 27.0,-48.0 21.0,-40.0 17.0,-52.0" class="cr" /><polygon points="-10.0,-100.0 13.0,-100.0 11.0,-116.0 -8.0,-116.0" class="c4" /><g transform="translate(6,-142)"><g id="w-head" class="limb"><g transform="scale(1.2)"><polygon points="0.0,0.0 0.0,-28.0 25.0,-14.0" class="c2" /><polygon points="0.0,0.0 25.0,-14.0 25.0,14.0" class="c3" /><polygon points="0.0,0.0 25.0,14.0 0.0,28.0" class="c4" /><polygon points="0.0,0.0 0.0,28.0 -25.0,14.0" class="c2" /><polygon points="0.0,0.0 -25.0,14.0 -25.0,-14.0" class="c3" /><polygon points="0.0,0.0 -25.0,-14.0 0.0,-28.0" class="c4" /><polygon points="22.0,-4.0 35.0,6.0 22.0,9.0" class="c3" /><polygon points="-26.0,-14.0 -14.0,-31.0 14.0,-31.0 27.0,-14.0 17.0,-7.0 -26.0,2.0" class="c6" /></g></g></g><g transform="translate(0,-93)"><g id="w-uaF" class="limb"><polygon points="20.3,8.4 8.5,20.3 -8.4,20.3 -20.3,8.5 -20.3,-8.4 -8.5,-20.3 8.4,-20.3 20.3,-8.5" class="c5" /><polygon points="12.0,4.9 5.0,12.0 -4.9,12.0 -12.0,5.0 -12.0,-4.9 -5.0,-12.0 4.9,-12.0 12.0,-5.0" class="c4" /><polygon points="-17.0,0.0 0.0,0.0 0.0,62.0 -13.0,62.0" class="c4" /><polygon points="0.0,0.0 17.0,0.0 15.0,31.0 0.0,31.0" class="c5" /><polygon points="0.0,31.0 15.0,31.0 13.0,62.0 0.0,62.0" class="c6" /><g transform="translate(0,60)"><g id="w-faF" class="limb"><polygon points="-12.5,0.0 0.0,0.0 0.0,58.0 -9.0,58.0" class="c4" /><polygon points="0.0,0.0 12.5,0.0 10.8,29.0 0.0,29.0" class="c5" /><polygon points="0.0,29.0 10.8,29.0 9.0,58.0 0.0,58.0" class="c6" /><polygon points="12.0,64.0 6.0,74.4 -6.0,74.4 -12.0,64.0 -6.0,53.6 6.0,53.6" class="c3" /><polygon points="-7.0,60.0 7.0,60.0 7.0,104.0 -7.0,104.0" class="c5" /><polygon points="1.0,60.0 7.0,60.0 7.0,104.0 1.0,104.0" class="c2" /><polygon points="-5.0,60.0 5.0,60.0 3.0,80.0 -7.0,80.0" class="c5" /></g></g></g></g></g></g><g transform="translate(0,-170)"><g id="w-thF" class="limb"><polygon points="-23.0,0.0 0.0,0.0 0.0,85.0 -15.5,85.0" class="c4" /><polygon points="0.0,0.0 23.0,0.0 19.2,42.5 0.0,42.5" class="c5" /><polygon points="0.0,42.5 19.2,42.5 15.5,85.0 0.0,85.0" class="c6" /><g transform="translate(0,85)"><g id="w-shF" class="limb"><polygon points="-15.0,0.0 0.0,0.0 0.0,85.0 -11.0,85.0" class="c4" /><polygon points="0.0,0.0 15.0,0.0 13.0,42.5 0.0,42.5" class="c5" /><polygon points="0.0,42.5 13.0,42.5 11.0,85.0 0.0,85.0" class="c6" /><polygon points="-12.0,64.0 12.0,64.0 15.0,77.0 46.0,84.0 46.0,88.0 -15.0,88.0" class="c6" /><polygon points="-12.0,64.0 0.0,64.0 0.0,88.0 -15.0,88.0" class="c5" /></g></g></g></g></g></g><g transform="translate(2060,860) scale(-1.55,1.55)"><g id="e1" class="fig"><g transform="translate(0,-170)"><g id="e1-thB" class="limb"><polygon points="-23.0,0.0 0.0,0.0 0.0,85.0 -15.5,85.0" class="c5" /><polygon points="0.0,0.0 23.0,0.0 19.2,42.5 0.0,42.5" class="c6" /><polygon points="0.0,42.5 19.2,42.5 15.5,85.0 0.0,85.0" class="c6" /><g transform="translate(0,85)"><g id="e1-shB" class="limb"><polygon points="-15.0,0.0 0.0,0.0 0.0,85.0 -11.0,85.0" class="c5" /><polygon points="0.0,0.0 15.0,0.0 13.0,42.5 0.0,42.5" class="c6" /><polygon points="0.0,42.5 13.0,42.5 11.0,85.0 0.0,85.0" class="c6" /><polygon points="-12.0,64.0 12.0,64.0 15.0,77.0 46.0,84.0 46.0,88.0 -15.0,88.0" class="c6" /><polygon points="-12.0,64.0 0.0,64.0 0.0,88.0 -15.0,88.0" class="c5" /></g></g></g></g><g transform="translate(0,-170)"><g id="e1-tor" class="limb"><g transform="translate(0,-93)"><g id="e1-uaB" class="limb"><polygon points="20.3,8.4 8.5,20.3 -8.4,20.3 -20.3,8.5 -20.3,-8.4 -8.5,-20.3 8.4,-20.3 20.3,-8.5" class="c6" /><polygon points="12.0,4.9 5.0,12.0 -4.9,12.0 -12.0,5.0 -12.0,-4.9 -5.0,-12.0 4.9,-12.0 12.0,-5.0" class="c5" /><polygon points="-17.0,0.0 0.0,0.0 0.0,62.0 -13.0,62.0" class="c5" /><polygon points="0.0,0.0 17.0,0.0 15.0,31.0 0.0,31.0" class="c6" /><polygon points="0.0,31.0 15.0,31.0 13.0,62.0 0.0,62.0" class="c6" /><g transform="translate(0,60)"><g id="e1-faB" class="limb"><polygon points="-12.5,0.0 0.0,0.0 0.0,58.0 -9.0,58.0" class="c5" /><polygon points="0.0,0.0 12.5,0.0 10.8,29.0 0.0,29.0" class="c6" /><polygon points="0.0,29.0 10.8,29.0 9.0,58.0 0.0,58.0" class="c6" /><polygon points="12.0,64.0 6.0,74.4 -6.0,74.4 -12.0,64.0 -6.0,53.6 6.0,53.6" class="c4" /></g></g></g></g><polygon points="-28.0,0.0 -31.0,-30.0 -38.0,-62.0 -35.0,-86.0 -14.0,-104.0 -2.0,-96.0 -2.0,-48.0 2.0,0.0" class="c6" /><polygon points="-2.0,-96.0 12.0,-104.0 30.0,-92.0 39.0,-68.0 6.0,-58.0 -2.0,-48.0" class="c4" /><polygon points="6.0,-58.0 39.0,-68.0 35.0,-40.0 27.0,-12.0 30.0,0.0 2.0,0.0 -2.0,-48.0" class="c5" /><polygon points="-30.0,-4.0 32.0,-4.0 30.0,30.0 -28.0,30.0" class="c6" /><polygon points="-30.0,-4.0 2.0,-4.0 2.0,30.0 -28.0,30.0" class="c5" /><polygon points="-10.0,-100.0 13.0,-100.0 11.0,-116.0 -8.0,-116.0" class="c5" /><g transform="translate(6,-142)"><g id="e1-head" class="limb"><g transform="scale(1.2)"><polygon points="0.0,0.0 0.0,-28.0 25.0,-14.0" class="c3" /><polygon points="0.0,0.0 25.0,-14.0 25.0,14.0" class="c4" /><polygon points="0.0,0.0 25.0,14.0 0.0,28.0" class="c5" /><polygon points="0.0,0.0 0.0,28.0 -25.0,14.0" class="c3" /><polygon points="0.0,0.0 -25.0,14.0 -25.0,-14.0" class="c4" /><polygon points="0.0,0.0 -25.0,-14.0 0.0,-28.0" class="c5" /><polygon points="22.0,-4.0 35.0,6.0 22.0,9.0" class="c4" /><polygon points="-26.0,-14.0 -14.0,-31.0 14.0,-31.0 27.0,-14.0 17.0,-7.0 -26.0,2.0" class="c6" /></g></g></g><g transform="translate(0,-93)"><g id="e1-uaF" class="limb"><polygon points="20.3,8.4 8.5,20.3 -8.4,20.3 -20.3,8.5 -20.3,-8.4 -8.5,-20.3 8.4,-20.3 20.3,-8.5" class="c5" /><polygon points="12.0,4.9 5.0,12.0 -4.9,12.0 -12.0,5.0 -12.0,-4.9 -5.0,-12.0 4.9,-12.0 12.0,-5.0" class="c4" /><polygon points="-17.0,0.0 0.0,0.0 0.0,62.0 -13.0,62.0" class="c4" /><polygon points="0.0,0.0 17.0,0.0 15.0,31.0 0.0,31.0" class="c5" /><polygon points="0.0,31.0 15.0,31.0 13.0,62.0 0.0,62.0" class="c6" /><g transform="translate(0,60)"><g id="e1-faF" class="limb"><polygon points="-12.5,0.0 0.0,0.0 0.0,58.0 -9.0,58.0" class="c4" /><polygon points="0.0,0.0 12.5,0.0 10.8,29.0 0.0,29.0" class="c5" /><polygon points="0.0,29.0 10.8,29.0 9.0,58.0 0.0,58.0" class="c6" /><polygon points="12.0,64.0 6.0,74.4 -6.0,74.4 -12.0,64.0 -6.0,53.6 6.0,53.6" class="c4" /></g></g></g></g></g></g><g transform="translate(0,-170)"><g id="e1-thF" class="limb"><polygon points="-23.0,0.0 0.0,0.0 0.0,85.0 -15.5,85.0" class="c4" /><polygon points="0.0,0.0 23.0,0.0 19.2,42.5 0.0,42.5" class="c5" /><polygon points="0.0,42.5 19.2,42.5 15.5,85.0 0.0,85.0" class="c6" /><g transform="translate(0,85)"><g id="e1-shF" class="limb"><polygon points="-15.0,0.0 0.0,0.0 0.0,85.0 -11.0,85.0" class="c4" /><polygon points="0.0,0.0 15.0,0.0 13.0,42.5 0.0,42.5" class="c5" /><polygon points="0.0,42.5 13.0,42.5 11.0,85.0 0.0,85.0" class="c6" /><polygon points="-12.0,64.0 12.0,64.0 15.0,77.0 46.0,84.0 46.0,88.0 -15.0,88.0" class="c6" /><polygon points="-12.0,64.0 0.0,64.0 0.0,88.0 -15.0,88.0" class="c5" /></g></g></g></g></g></g><g transform="translate(-220,860) scale(1.55,1.55)"><g id="e2" class="fig"><g transform="translate(0,-170)"><g id="e2-thB" class="limb"><polygon points="-23.0,0.0 0.0,0.0 0.0,85.0 -15.5,85.0" class="c5" /><polygon points="0.0,0.0 23.0,0.0 19.2,42.5 0.0,42.5" class="c6" /><polygon points="0.0,42.5 19.2,42.5 15.5,85.0 0.0,85.0" class="c6" /><g transform="translate(0,85)"><g id="e2-shB" class="limb"><polygon points="-15.0,0.0 0.0,0.0 0.0,85.0 -11.0,85.0" class="c5" /><polygon points="0.0,0.0 15.0,0.0 13.0,42.5 0.0,42.5" class="c6" /><polygon points="0.0,42.5 13.0,42.5 11.0,85.0 0.0,85.0" class="c6" /><polygon points="-12.0,64.0 12.0,64.0 15.0,77.0 46.0,84.0 46.0,88.0 -15.0,88.0" class="c6" /><polygon points="-12.0,64.0 0.0,64.0 0.0,88.0 -15.0,88.0" class="c5" /></g></g></g></g><g transform="translate(0,-170)"><g id="e2-tor" class="limb"><g transform="translate(0,-93)"><g id="e2-uaB" class="limb"><polygon points="20.3,8.4 8.5,20.3 -8.4,20.3 -20.3,8.5 -20.3,-8.4 -8.5,-20.3 8.4,-20.3 20.3,-8.5" class="c6" /><polygon points="12.0,4.9 5.0,12.0 -4.9,12.0 -12.0,5.0 -12.0,-4.9 -5.0,-12.0 4.9,-12.0 12.0,-5.0" class="c5" /><polygon points="-17.0,0.0 0.0,0.0 0.0,62.0 -13.0,62.0" class="c5" /><polygon points="0.0,0.0 17.0,0.0 15.0,31.0 0.0,31.0" class="c6" /><polygon points="0.0,31.0 15.0,31.0 13.0,62.0 0.0,62.0" class="c6" /><g transform="translate(0,60)"><g id="e2-faB" class="limb"><polygon points="-12.5,0.0 0.0,0.0 0.0,58.0 -9.0,58.0" class="c5" /><polygon points="0.0,0.0 12.5,0.0 10.8,29.0 0.0,29.0" class="c6" /><polygon points="0.0,29.0 10.8,29.0 9.0,58.0 0.0,58.0" class="c6" /><polygon points="12.0,64.0 6.0,74.4 -6.0,74.4 -12.0,64.0 -6.0,53.6 6.0,53.6" class="c4" /></g></g></g></g><polygon points="-28.0,0.0 -31.0,-30.0 -38.0,-62.0 -35.0,-86.0 -14.0,-104.0 -2.0,-96.0 -2.0,-48.0 2.0,0.0" class="c6" /><polygon points="-2.0,-96.0 12.0,-104.0 30.0,-92.0 39.0,-68.0 6.0,-58.0 -2.0,-48.0" class="c4" /><polygon points="6.0,-58.0 39.0,-68.0 35.0,-40.0 27.0,-12.0 30.0,0.0 2.0,0.0 -2.0,-48.0" class="c5" /><polygon points="-30.0,-4.0 32.0,-4.0 30.0,30.0 -28.0,30.0" class="c6" /><polygon points="-30.0,-4.0 2.0,-4.0 2.0,30.0 -28.0,30.0" class="c5" /><polygon points="-10.0,-100.0 13.0,-100.0 11.0,-116.0 -8.0,-116.0" class="c5" /><g transform="translate(6,-142)"><g id="e2-head" class="limb"><g transform="scale(1.2)"><polygon points="0.0,0.0 0.0,-28.0 25.0,-14.0" class="c3" /><polygon points="0.0,0.0 25.0,-14.0 25.0,14.0" class="c4" /><polygon points="0.0,0.0 25.0,14.0 0.0,28.0" class="c5" /><polygon points="0.0,0.0 0.0,28.0 -25.0,14.0" class="c3" /><polygon points="0.0,0.0 -25.0,14.0 -25.0,-14.0" class="c4" /><polygon points="0.0,0.0 -25.0,-14.0 0.0,-28.0" class="c5" /><polygon points="22.0,-4.0 35.0,6.0 22.0,9.0" class="c4" /><polygon points="-26.0,-14.0 -14.0,-31.0 14.0,-31.0 27.0,-14.0 17.0,-7.0 -26.0,2.0" class="c6" /></g></g></g><g transform="translate(0,-93)"><g id="e2-uaF" class="limb"><polygon points="20.3,8.4 8.5,20.3 -8.4,20.3 -20.3,8.5 -20.3,-8.4 -8.5,-20.3 8.4,-20.3 20.3,-8.5" class="c5" /><polygon points="12.0,4.9 5.0,12.0 -4.9,12.0 -12.0,5.0 -12.0,-4.9 -5.0,-12.0 4.9,-12.0 12.0,-5.0" class="c4" /><polygon points="-17.0,0.0 0.0,0.0 0.0,62.0 -13.0,62.0" class="c4" /><polygon points="0.0,0.0 17.0,0.0 15.0,31.0 0.0,31.0" class="c5" /><polygon points="0.0,31.0 15.0,31.0 13.0,62.0 0.0,62.0" class="c6" /><g transform="translate(0,60)"><g id="e2-faF" class="limb"><polygon points="-12.5,0.0 0.0,0.0 0.0,58.0 -9.0,58.0" class="c4" /><polygon points="0.0,0.0 12.5,0.0 10.8,29.0 0.0,29.0" class="c5" /><polygon points="0.0,29.0 10.8,29.0 9.0,58.0 0.0,58.0" class="c6" /><polygon points="12.0,64.0 6.0,74.4 -6.0,74.4 -12.0,64.0 -6.0,53.6 6.0,53.6" class="c4" /></g></g></g></g></g></g><g transform="translate(0,-170)"><g id="e2-thF" class="limb"><polygon points="-23.0,0.0 0.0,0.0 0.0,85.0 -15.5,85.0" class="c4" /><polygon points="0.0,0.0 23.0,0.0 19.2,42.5 0.0,42.5" class="c5" /><polygon points="0.0,42.5 19.2,42.5 15.5,85.0 0.0,85.0" class="c6" /><g transform="translate(0,85)"><g id="e2-shF" class="limb"><polygon points="-15.0,0.0 0.0,0.0 0.0,85.0 -11.0,85.0" class="c4" /><polygon points="0.0,0.0 15.0,0.0 13.0,42.5 0.0,42.5" class="c5" /><polygon points="0.0,42.5 13.0,42.5 11.0,85.0 0.0,85.0" class="c6" /><polygon points="-12.0,64.0 12.0,64.0 15.0,77.0 46.0,84.0 46.0,88.0 -15.0,88.0" class="c6" /><polygon points="-12.0,64.0 0.0,64.0 0.0,88.0 -15.0,88.0" class="c5" /></g></g></g></g></g></g><g transform="translate(1400,520)"><g id="hit10" opacity="0"><polygon points="0.0,-15.0 12.0,9.0 -12.0,7.5" class="crd" /></g></g><g transform="translate(1400,520)"><g id="hit11" opacity="0"><polygon points="0.0,-20.0 16.0,12.0 -16.0,10.0" class="cr" /></g></g><g transform="translate(1400,520)"><g id="hit12" opacity="0"><polygon points="0.0,-24.0 19.2,14.4 -19.2,12.0" class="crd" /></g></g><g transform="translate(1400,520)"><g id="hit13" opacity="0"><polygon points="0.0,-19.0 15.2,11.4 -15.2,9.5" class="cr" /></g></g><g transform="translate(1400,520)"><g id="hit14" opacity="0"><polygon points="0.0,-17.0 13.6,10.2 -13.6,8.5" class="crd" /></g></g><g transform="translate(1400,520)"><g id="hit15" opacity="0"><polygon points="0.0,-10.0 8.0,6.0 -8.0,5.0" class="cr" /></g></g><g transform="translate(1400,520)"><g id="hit16" opacity="0"><polygon points="0.0,-24.0 19.2,14.4 -19.2,12.0" class="crd" /></g></g><g transform="translate(1400,520)"><g id="hit17" opacity="0"><polygon points="0.0,-24.0 19.2,14.4 -19.2,12.0" class="cr" /></g></g><g transform="translate(520,520)"><g id="hit20" opacity="0"><polygon points="0.0,-15.0 12.0,9.0 -12.0,7.5" class="crd" /></g></g><g transform="translate(520,520)"><g id="hit21" opacity="0"><polygon points="0.0,-20.0 16.0,12.0 -16.0,10.0" class="cr" /></g></g><g transform="translate(520,520)"><g id="hit22" opacity="0"><polygon points="0.0,-24.0 19.2,14.4 -19.2,12.0" class="crd" /></g></g><g transform="translate(520,520)"><g id="hit23" opacity="0"><polygon points="0.0,-19.0 15.2,11.4 -15.2,9.5" class="cr" /></g></g><g transform="translate(520,520)"><g id="hit24" opacity="0"><polygon points="0.0,-17.0 13.6,10.2 -13.6,8.5" class="crd" /></g></g><g transform="translate(520,520)"><g id="hit25" opacity="0"><polygon points="0.0,-10.0 8.0,6.0 -8.0,5.0" class="cr" /></g></g><g transform="translate(520,520)"><g id="hit26" opacity="0"><polygon points="0.0,-24.0 19.2,14.4 -19.2,12.0" class="crd" /></g></g><g transform="translate(520,520)"><g id="hit27" opacity="0"><polygon points="0.0,-24.0 19.2,14.4 -19.2,12.0" class="cr" /></g></g><g id="flR" opacity="0"><circle cx="1280" cy="492" r="110" fill="url(#glowR)" opacity="1"/><polygon points="1250.0,476.0 1336.0,492.0 1250.0,508.0" class="cr" /><polygon points="1250.0,484.0 1294.0,492.0 1250.0,500.0" class="c1" /></g><g id="flL" opacity="0"><circle cx="640" cy="492" r="110" fill="url(#glowR)" opacity="1"/><polygon points="670.0,476.0 584.0,492.0 670.0,508.0" class="cr" /><polygon points="670.0,484.0 626.0,492.0 670.0,500.0" class="c1" /></g></g></g></svg>
+      <svg id="dust" class="abs clip" data-start="0" data-duration="10.0" data-track-index="1" viewBox="0 0 1920 1080" style="left:0;top:0;width:1920px;height:1080px" data-layout-allow-overflow><circle id="du0" cx="1309" cy="234" r="1.5" fill="#fff" opacity="0.6"/><circle id="du1" cx="501" cy="348" r="2" fill="#fff" opacity="0.6"/><circle id="du2" cx="1385" cy="878" r="1.5" fill="#fff" opacity="0.6"/><circle id="du3" cx="65" cy="150" r="1.5" fill="#fff" opacity="0.25"/><circle id="du4" cx="1034" cy="736" r="1.5" fill="#fff" opacity="0.6"/><circle id="du5" cx="1466" cy="785" r="3.5" fill="#fff" opacity="0.25"/><circle id="du6" cx="1206" cy="404" r="1.5" fill="#fff" opacity="0.25"/><circle id="du7" cx="696" cy="404" r="2" fill="#fff" opacity="0.25"/><circle id="du8" cx="209" cy="214" r="3.5" fill="#fff" opacity="0.25"/><circle id="du9" cx="1735" cy="472" r="2.5" fill="#fff" opacity="0.25"/><circle id="du10" cx="1098" cy="247" r="3.5" fill="#fff" opacity="0.25"/><circle id="du11" cx="1698" cy="763" r="2.5" fill="#fff" opacity="0.6"/><circle id="du12" cx="1442" cy="191" r="1.5" fill="#fff" opacity="0.6"/><circle id="du13" cx="1583" cy="416" r="1.5" fill="#fff" opacity="0.25"/><circle id="du14" cx="778" cy="404" r="3.5" fill="#fff" opacity="0.6"/><circle id="du15" cx="333" cy="499" r="2.5" fill="#fff" opacity="0.25"/><circle id="du16" cx="1437" cy="819" r="1.5" fill="#fff" opacity="0.6"/><circle id="du17" cx="1093" cy="866" r="2" fill="#fff" opacity="0.25"/><circle id="du18" cx="777" cy="396" r="2" fill="#fff" opacity="0.6"/><circle id="du19" cx="1726" cy="906" r="1.5" fill="#fff" opacity="0.25"/><circle id="du20" cx="1648" cy="443" r="3.5" fill="#fff" opacity="0.4"/><circle id="du21" cx="432" cy="700" r="2.5" fill="#fff" opacity="0.25"/><circle id="du22" cx="810" cy="778" r="3.5" fill="#fff" opacity="0.25"/><circle id="du23" cx="285" cy="372" r="2.5" fill="#fff" opacity="0.6"/><circle id="du24" cx="1838" cy="717" r="3.5" fill="#fff" opacity="0.4"/><circle id="du25" cx="283" cy="641" r="3.5" fill="#fff" opacity="0.25"/><circle id="du26" cx="1763" cy="232" r="2" fill="#fff" opacity="0.6"/><circle id="du27" cx="1622" cy="816" r="3.5" fill="#fff" opacity="0.6"/><circle id="du28" cx="788" cy="510" r="3.5" fill="#fff" opacity="0.6"/><circle id="du29" cx="1133" cy="131" r="1.5" fill="#fff" opacity="0.6"/><circle id="du30" cx="1537" cy="393" r="2.5" fill="#fff" opacity="0.25"/><circle id="du31" cx="890" cy="281" r="3.5" fill="#fff" opacity="0.25"/><circle id="du32" cx="1025" cy="900" r="2" fill="#fff" opacity="0.6"/><circle id="du33" cx="1782" cy="760" r="2.5" fill="#fff" opacity="0.6"/><circle id="du34" cx="1247" cy="323" r="2" fill="#fff" opacity="0.4"/><circle id="du35" cx="1104" cy="917" r="1.5" fill="#fff" opacity="0.6"/><circle id="du36" cx="1000" cy="139" r="1.5" fill="#fff" opacity="0.4"/><circle id="du37" cx="490" cy="179" r="2" fill="#fff" opacity="0.6"/><circle id="du38" cx="175" cy="869" r="3.5" fill="#fff" opacity="0.25"/><circle id="du39" cx="1568" cy="248" r="2" fill="#fff" opacity="0.6"/></svg>
+      <div id="vig" data-layout-allow-occlusion class="abs clip" data-start="0" data-duration="10.0" data-track-index="2"></div>
+      <div id="tag" class="abs clip" data-start="0" data-duration="10.0" data-track-index="8">Body motion test</div>
+      <div id="lab0" class="lab abs clip" data-start="0" data-duration="10.0" data-track-index="3">1  WALK  —  vertical bob, hip sway, shoulder counter-swing, head nod</div><div id="lab1" class="lab abs clip" data-start="0" data-duration="10.0" data-track-index="4">2  DRAW &amp; FIRE  —  lunge stance, recoil on every shot, camera shake</div><div id="lab2" class="lab abs clip" data-start="0" data-duration="10.0" data-track-index="5">3  HOP-TURN  —  spin, fire, knock-back</div><div id="lab3" class="lab abs clip" data-start="0" data-duration="10.0" data-track-index="6">4  HERO POSE  —  wide stance, head tilt, red glow</div>
+      <div id="fade" class="abs clip" data-start="0" data-duration="10.0" data-track-index="9"></div>
+      <audio id="gun0" src="assets/gun.wav" data-start="3.65" data-duration="0.45" data-track-index="10" data-volume="0.7"></audio><audio id="gun1" src="assets/gun.wav" data-start="4.15" data-duration="0.45" data-track-index="11" data-volume="0.7"></audio><audio id="gun2" src="assets/gun.wav" data-start="4.65" data-duration="0.45" data-track-index="12" data-volume="0.7"></audio><audio id="gun3" src="assets/gun.wav" data-start="6.6" data-duration="0.45" data-track-index="13" data-volume="0.7"></audio><audio id="gun4" src="assets/gun.wav" data-start="7.1" data-duration="0.45" data-track-index="14" data-volume="0.7"></audio><audio id="thud0" src="assets/thud.wav" data-start="5.1" data-duration="0.4" data-track-index="20" data-volume="0.8"></audio><audio id="thud1" src="assets/thud.wav" data-start="7.55" data-duration="0.4" data-track-index="21" data-volume="0.8"></audio><audio id="music" src="assets/music10.wav" data-start="0" data-duration="10.0" data-track-index="30" data-volume="0.35"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#w-thF", {"rotation":5,"svgOrigin":"0 0"}, 0);
+      tl.set("#w-shF", {"rotation":0,"svgOrigin":"0 0"}, 0);
+      tl.set("#w-thB", {"rotation":-6,"svgOrigin":"0 0"}, 0);
+      tl.set("#w-shB", {"rotation":3,"svgOrigin":"0 0"}, 0);
+      tl.set("#w-uaF", {"rotation":6,"svgOrigin":"0 0"}, 0);
+      tl.set("#w-faF", {"rotation":-14,"svgOrigin":"0 0"}, 0);
+      tl.set("#w-uaB", {"rotation":-4,"svgOrigin":"0 0"}, 0);
+      tl.set("#w-faB", {"rotation":-18,"svgOrigin":"0 0"}, 0);
+      tl.set("#w-tor", {"rotation":2,"svgOrigin":"0 0"}, 0);
+      tl.set("#w-head", {"rotation":0,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-thF", {"rotation":5,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-shF", {"rotation":0,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-thB", {"rotation":-6,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-shB", {"rotation":3,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-uaF", {"rotation":6,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-faF", {"rotation":-14,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-uaB", {"rotation":-4,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-faB", {"rotation":-18,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-tor", {"rotation":2,"svgOrigin":"0 0"}, 0);
+      tl.set("#e1-head", {"rotation":0,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-thF", {"rotation":5,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-shF", {"rotation":0,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-thB", {"rotation":-6,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-shB", {"rotation":3,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-uaF", {"rotation":6,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-faF", {"rotation":-14,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-uaB", {"rotation":-4,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-faB", {"rotation":-18,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-tor", {"rotation":2,"svgOrigin":"0 0"}, 0);
+      tl.set("#e2-head", {"rotation":0,"svgOrigin":"0 0"}, 0);
+      tl.to("#du0", {"y":-360,"x":0,"duration":7,"ease":"none","repeat":1}, 0);
+      tl.to("#du1", {"y":-360,"x":-44,"duration":8,"ease":"none","repeat":1}, 0);
+      tl.to("#du2", {"y":-360,"x":38,"duration":9,"ease":"none","repeat":1}, 0);
+      tl.to("#du3", {"y":-360,"x":-11,"duration":10,"ease":"none","repeat":1}, 0);
+      tl.to("#du4", {"y":-360,"x":-20,"duration":11,"ease":"none","repeat":0}, 0);
+      tl.to("#du5", {"y":-360,"x":44,"duration":12,"ease":"none","repeat":0}, 0);
+      tl.to("#du6", {"y":-360,"x":38,"duration":7,"ease":"none","repeat":1}, 0);
+      tl.to("#du7", {"y":-360,"x":16,"duration":8,"ease":"none","repeat":1}, 0);
+      tl.to("#du8", {"y":-360,"x":21,"duration":9,"ease":"none","repeat":1}, 0);
+      tl.to("#du9", {"y":-360,"x":47,"duration":10,"ease":"none","repeat":1}, 0);
+      tl.to("#du10", {"y":-360,"x":5,"duration":11,"ease":"none","repeat":0}, 0);
+      tl.to("#du11", {"y":-360,"x":-21,"duration":12,"ease":"none","repeat":0}, 0);
+      tl.to("#du12", {"y":-360,"x":-12,"duration":7,"ease":"none","repeat":1}, 0);
+      tl.to("#du13", {"y":-360,"x":-45,"duration":8,"ease":"none","repeat":1}, 0);
+      tl.to("#du14", {"y":-360,"x":23,"duration":9,"ease":"none","repeat":1}, 0);
+      tl.to("#du15", {"y":-360,"x":-2,"duration":10,"ease":"none","repeat":1}, 0);
+      tl.to("#du16", {"y":-360,"x":-27,"duration":11,"ease":"none","repeat":0}, 0);
+      tl.to("#du17", {"y":-360,"x":48,"duration":12,"ease":"none","repeat":0}, 0);
+      tl.to("#du18", {"y":-360,"x":13,"duration":7,"ease":"none","repeat":1}, 0);
+      tl.to("#du19", {"y":-360,"x":-62,"duration":8,"ease":"none","repeat":1}, 0);
+      tl.to("#du20", {"y":-360,"x":-54,"duration":9,"ease":"none","repeat":1}, 0);
+      tl.to("#du21", {"y":-360,"x":57,"duration":10,"ease":"none","repeat":1}, 0);
+      tl.to("#du22", {"y":-360,"x":-3,"duration":11,"ease":"none","repeat":0}, 0);
+      tl.to("#du23", {"y":-360,"x":39,"duration":12,"ease":"none","repeat":0}, 0);
+      tl.to("#du24", {"y":-360,"x":-14,"duration":7,"ease":"none","repeat":1}, 0);
+      tl.to("#du25", {"y":-360,"x":-58,"duration":8,"ease":"none","repeat":1}, 0);
+      tl.to("#du26", {"y":-360,"x":-30,"duration":9,"ease":"none","repeat":1}, 0);
+      tl.to("#du27", {"y":-360,"x":-54,"duration":10,"ease":"none","repeat":1}, 0);
+      tl.to("#du28", {"y":-360,"x":-6,"duration":11,"ease":"none","repeat":0}, 0);
+      tl.to("#du29", {"y":-360,"x":67,"duration":12,"ease":"none","repeat":0}, 0);
+      tl.to("#du30", {"y":-360,"x":5,"duration":7,"ease":"none","repeat":1}, 0);
+      tl.to("#du31", {"y":-360,"x":-3,"duration":8,"ease":"none","repeat":1}, 0);
+      tl.to("#du32", {"y":-360,"x":-43,"duration":9,"ease":"none","repeat":1}, 0);
+      tl.to("#du33", {"y":-360,"x":59,"duration":10,"ease":"none","repeat":1}, 0);
+      tl.to("#du34", {"y":-360,"x":-29,"duration":11,"ease":"none","repeat":0}, 0);
+      tl.to("#du35", {"y":-360,"x":12,"duration":12,"ease":"none","repeat":0}, 0);
+      tl.to("#du36", {"y":-360,"x":8,"duration":7,"ease":"none","repeat":1}, 0);
+      tl.to("#du37", {"y":-360,"x":-50,"duration":8,"ease":"none","repeat":1}, 0);
+      tl.to("#du38", {"y":-360,"x":66,"duration":9,"ease":"none","repeat":1}, 0);
+      tl.to("#du39", {"y":-360,"x":51,"duration":10,"ease":"none","repeat":1}, 0);
+      tl.to("#sh0_0", {"y": 46, "rotation": 28, "duration": 10.0, "ease": "sine.inOut"}, 0);
+      tl.to("#sh0_1", {"y": -46, "rotation": -28, "duration": 10.0, "ease": "sine.inOut"}, 0);
+      tl.to("#sh0_2", {"y": 46, "rotation": 28, "duration": 10.0, "ease": "sine.inOut"}, 0);
+      tl.to("#sh0_3", {"y": -46, "rotation": -28, "duration": 10.0, "ease": "sine.inOut"}, 0);
+      tl.to("#sh0_4", {"y": 46, "rotation": 28, "duration": 10.0, "ease": "sine.inOut"}, 0);
+      tl.to("#sh0_5", {"y": -46, "rotation": -28, "duration": 10.0, "ease": "sine.inOut"}, 0);
+      tl.fromTo("#hit10", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":-17,"y":-94,"duration":0.35,"ease":"power2.out"}, 4.7);
+      tl.to("#hit10", {"y":66,"opacity":0,"duration":0.6,"ease":"power1.in"}, 5.05);
+      tl.fromTo("#hit11", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":-68,"y":-81,"duration":0.35,"ease":"power2.out"}, 4.7);
+      tl.to("#hit11", {"y":79,"opacity":0,"duration":0.6,"ease":"power1.in"}, 5.05);
+      tl.fromTo("#hit12", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":1,"y":-145,"duration":0.35,"ease":"power2.out"}, 4.7);
+      tl.to("#hit12", {"y":15,"opacity":0,"duration":0.6,"ease":"power1.in"}, 5.05);
+      tl.fromTo("#hit13", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":15,"y":-155,"duration":0.35,"ease":"power2.out"}, 4.7);
+      tl.to("#hit13", {"y":5,"opacity":0,"duration":0.6,"ease":"power1.in"}, 5.05);
+      tl.fromTo("#hit14", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":-162,"y":-51,"duration":0.35,"ease":"power2.out"}, 4.7);
+      tl.to("#hit14", {"y":109,"opacity":0,"duration":0.6,"ease":"power1.in"}, 5.05);
+      tl.fromTo("#hit15", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":-93,"y":-47,"duration":0.35,"ease":"power2.out"}, 4.7);
+      tl.to("#hit15", {"y":113,"opacity":0,"duration":0.6,"ease":"power1.in"}, 5.05);
+      tl.fromTo("#hit16", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":2,"y":-158,"duration":0.35,"ease":"power2.out"}, 4.7);
+      tl.to("#hit16", {"y":2,"opacity":0,"duration":0.6,"ease":"power1.in"}, 5.05);
+      tl.fromTo("#hit17", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":84,"y":-82,"duration":0.35,"ease":"power2.out"}, 4.7);
+      tl.to("#hit17", {"y":78,"opacity":0,"duration":0.6,"ease":"power1.in"}, 5.05);
+      tl.fromTo("#hit20", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":-17,"y":-94,"duration":0.35,"ease":"power2.out"}, 7.2);
+      tl.to("#hit20", {"y":66,"opacity":0,"duration":0.6,"ease":"power1.in"}, 7.55);
+      tl.fromTo("#hit21", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":-68,"y":-81,"duration":0.35,"ease":"power2.out"}, 7.2);
+      tl.to("#hit21", {"y":79,"opacity":0,"duration":0.6,"ease":"power1.in"}, 7.55);
+      tl.fromTo("#hit22", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":1,"y":-145,"duration":0.35,"ease":"power2.out"}, 7.2);
+      tl.to("#hit22", {"y":15,"opacity":0,"duration":0.6,"ease":"power1.in"}, 7.55);
+      tl.fromTo("#hit23", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":15,"y":-155,"duration":0.35,"ease":"power2.out"}, 7.2);
+      tl.to("#hit23", {"y":5,"opacity":0,"duration":0.6,"ease":"power1.in"}, 7.55);
+      tl.fromTo("#hit24", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":-162,"y":-51,"duration":0.35,"ease":"power2.out"}, 7.2);
+      tl.to("#hit24", {"y":109,"opacity":0,"duration":0.6,"ease":"power1.in"}, 7.55);
+      tl.fromTo("#hit25", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":-93,"y":-47,"duration":0.35,"ease":"power2.out"}, 7.2);
+      tl.to("#hit25", {"y":113,"opacity":0,"duration":0.6,"ease":"power1.in"}, 7.55);
+      tl.fromTo("#hit26", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":2,"y":-158,"duration":0.35,"ease":"power2.out"}, 7.2);
+      tl.to("#hit26", {"y":2,"opacity":0,"duration":0.6,"ease":"power1.in"}, 7.55);
+      tl.fromTo("#hit27", {"opacity":0,"x":0,"y":0}, {"opacity":1,"x":84,"y":-82,"duration":0.35,"ease":"power2.out"}, 7.2);
+      tl.to("#hit27", {"y":78,"opacity":0,"duration":0.6,"ease":"power1.in"}, 7.55);
+      tl.to("#w", {"x": 477.4, "duration": 2.8, "ease": "none"}, 0.2);
+      tl.fromTo("#w-thF", {"rotation": 32, "svgOrigin": "0 0"}, {"rotation": -32, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.35, "ease": "sine.inOut"}, 0.2);
+      tl.fromTo("#w-thB", {"rotation": -32, "svgOrigin": "0 0"}, {"rotation": 32, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.35, "ease": "sine.inOut"}, 0.2);
+      tl.fromTo("#w-shF", {"rotation": 46, "svgOrigin": "0 0"}, {"rotation": 0, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.35, "ease": "sine.inOut"}, 0.2);
+      tl.fromTo("#w-shB", {"rotation": 0, "svgOrigin": "0 0"}, {"rotation": 46, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.35, "ease": "sine.inOut"}, 0.2);
+      tl.fromTo("#w-uaF", {"rotation": -25.6, "svgOrigin": "0 0"}, {"rotation": 25.6, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.35, "ease": "sine.inOut"}, 0.2);
+      tl.fromTo("#w-uaB", {"rotation": 25.6, "svgOrigin": "0 0"}, {"rotation": -25.6, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.35, "ease": "sine.inOut"}, 0.2);
+      tl.fromTo("#w-tor", {"rotation": 6, "svgOrigin": "0 0"}, {"rotation": 14, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.35, "ease": "sine.inOut"}, 0.2);
+      tl.fromTo("#w-head", {"rotation": -3, "svgOrigin": "0 0"}, {"rotation": 3, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.35, "ease": "sine.inOut"}, 0.2);
+      tl.to("#w-faF", {"rotation": -34, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.inOut"}, 0.2);
+      tl.to("#w-faB", {"rotation": -38, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.inOut"}, 0.2);
+      tl.fromTo("#w", {"y":0}, {"y":-9,"duration":0.175,"ease":"sine.out","yoyo":true,"repeat":15}, 0.2);
+      tl.to("#e1", {"x": 425.8, "duration": 1.9, "ease": "none"}, 1.6);
+      tl.fromTo("#e1-thF", {"rotation": 28, "svgOrigin": "0 0"}, {"rotation": -28, "yoyo": true, "repeat": 4, "svgOrigin": "0 0", "duration": 0.38, "ease": "sine.inOut"}, 1.6);
+      tl.fromTo("#e1-thB", {"rotation": -28, "svgOrigin": "0 0"}, {"rotation": 28, "yoyo": true, "repeat": 4, "svgOrigin": "0 0", "duration": 0.38, "ease": "sine.inOut"}, 1.6);
+      tl.fromTo("#e1-shF", {"rotation": 46, "svgOrigin": "0 0"}, {"rotation": 0, "yoyo": true, "repeat": 4, "svgOrigin": "0 0", "duration": 0.38, "ease": "sine.inOut"}, 1.6);
+      tl.fromTo("#e1-shB", {"rotation": 0, "svgOrigin": "0 0"}, {"rotation": 46, "yoyo": true, "repeat": 4, "svgOrigin": "0 0", "duration": 0.38, "ease": "sine.inOut"}, 1.6);
+      tl.fromTo("#e1-uaF", {"rotation": -22.400000000000002, "svgOrigin": "0 0"}, {"rotation": 22.400000000000002, "yoyo": true, "repeat": 4, "svgOrigin": "0 0", "duration": 0.38, "ease": "sine.inOut"}, 1.6);
+      tl.fromTo("#e1-uaB", {"rotation": 22.400000000000002, "svgOrigin": "0 0"}, {"rotation": -22.400000000000002, "yoyo": true, "repeat": 4, "svgOrigin": "0 0", "duration": 0.38, "ease": "sine.inOut"}, 1.6);
+      tl.fromTo("#e1-tor", {"rotation": 5, "svgOrigin": "0 0"}, {"rotation": 11, "yoyo": true, "repeat": 4, "svgOrigin": "0 0", "duration": 0.38, "ease": "sine.inOut"}, 1.6);
+      tl.fromTo("#e1-head", {"rotation": -3, "svgOrigin": "0 0"}, {"rotation": 3, "yoyo": true, "repeat": 4, "svgOrigin": "0 0", "duration": 0.38, "ease": "sine.inOut"}, 1.6);
+      tl.to("#e1-faF", {"rotation": -34, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.inOut"}, 1.6);
+      tl.to("#e1-faB", {"rotation": -38, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.inOut"}, 1.6);
+      tl.fromTo("#e1", {"y":0}, {"y":-7,"duration":0.19,"ease":"sine.out","yoyo":true,"repeat":9}, 1.6);
+      tl.to("#e1-thF", {"rotation": 5, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#e1-shF", {"rotation": 0, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#e1-thB", {"rotation": -6, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#e1-shB", {"rotation": 3, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#e1-uaF", {"rotation": 6, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#e1-faF", {"rotation": -14, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#e1-uaB", {"rotation": -4, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#e1-faB", {"rotation": -18, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#e1-tor", {"rotation": 2, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#e1-head", {"rotation": 0, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.53);
+      tl.to("#w-thF", {"rotation": -40, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-shF", {"rotation": 58, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-thB", {"rotation": 30, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-shB", {"rotation": 5, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-tor", {"rotation": 14, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-uaF", {"rotation": -104, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-faF", {"rotation": -2, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-uaB", {"rotation": -86, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-faB", {"rotation": -48, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-head", {"rotation": -4, "svgOrigin": "0 0", "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w", {"y": 25, "duration": 0.4, "ease": "power3.out"}, 3.0);
+      tl.to("#w-uaF", {"rotation": -118, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 3.65);
+      tl.to("#w-uaF", {"rotation": -104, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 3.71);
+      tl.to("#w-faF", {"rotation": -12, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 3.65);
+      tl.to("#w-faF", {"rotation": -2, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 3.71);
+      tl.to("#w-uaB", {"rotation": -94.4, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 3.65);
+      tl.to("#w-uaB", {"rotation": -86, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 3.71);
+      tl.to("#w-tor", {"rotation": 8, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 3.65);
+      tl.to("#w-tor", {"rotation": 14, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.71);
+      tl.to("#w-head", {"rotation": -11, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 3.65);
+      tl.to("#w-head", {"rotation": -4, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 3.71);
+      tl.to("#w", {"x": 472.4, "duration": 0.05, "ease": "power4.out"}, 3.65);
+      tl.to("#w", {"x": 477.4, "duration": 0.25, "ease": "power2.out"}, 3.71);
+      tl.to("#shake", {"x": 7, "duration": 0.04, "ease": "power4.out"}, 3.65);
+      tl.to("#shake", {"x": 0, "duration": 0.18, "ease": "power2.out"}, 3.7);
+      tl.fromTo("#flR", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":1}, 3.65);
+      tl.to("#w-uaF", {"rotation": -118, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.15);
+      tl.to("#w-uaF", {"rotation": -104, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 4.21);
+      tl.to("#w-faF", {"rotation": -12, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.15);
+      tl.to("#w-faF", {"rotation": -2, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 4.21);
+      tl.to("#w-uaB", {"rotation": -94.4, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.15);
+      tl.to("#w-uaB", {"rotation": -86, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 4.21);
+      tl.to("#w-tor", {"rotation": 8, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.15);
+      tl.to("#w-tor", {"rotation": 14, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 4.21);
+      tl.to("#w-head", {"rotation": -11, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.15);
+      tl.to("#w-head", {"rotation": -4, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 4.21);
+      tl.to("#w", {"x": 472.4, "duration": 0.05, "ease": "power4.out"}, 4.15);
+      tl.to("#w", {"x": 477.4, "duration": 0.25, "ease": "power2.out"}, 4.21);
+      tl.to("#shake", {"x": 7, "duration": 0.04, "ease": "power4.out"}, 4.15);
+      tl.to("#shake", {"x": 0, "duration": 0.18, "ease": "power2.out"}, 4.2);
+      tl.fromTo("#flR", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":1}, 4.15);
+      tl.to("#w-uaF", {"rotation": -118, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.65);
+      tl.to("#w-uaF", {"rotation": -104, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 4.71);
+      tl.to("#w-faF", {"rotation": -12, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.65);
+      tl.to("#w-faF", {"rotation": -2, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 4.71);
+      tl.to("#w-uaB", {"rotation": -94.4, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.65);
+      tl.to("#w-uaB", {"rotation": -86, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 4.71);
+      tl.to("#w-tor", {"rotation": 8, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.65);
+      tl.to("#w-tor", {"rotation": 14, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 4.71);
+      tl.to("#w-head", {"rotation": -11, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 4.65);
+      tl.to("#w-head", {"rotation": -4, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 4.71);
+      tl.to("#w", {"x": 472.4, "duration": 0.05, "ease": "power4.out"}, 4.65);
+      tl.to("#w", {"x": 477.4, "duration": 0.25, "ease": "power2.out"}, 4.71);
+      tl.to("#shake", {"x": 7, "duration": 0.04, "ease": "power4.out"}, 4.65);
+      tl.to("#shake", {"x": 0, "duration": 0.18, "ease": "power2.out"}, 4.7);
+      tl.fromTo("#flR", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":1}, 4.65);
+      tl.to("#e1", {"y": -34, "duration": 0.14, "ease": "power2.out"}, 4.7);
+      tl.to("#e1-tor", {"rotation": -18, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 4.7);
+      tl.to("#e1-uaF", {"rotation": -120, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 4.7);
+      tl.to("#e1-uaB", {"rotation": -100, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 4.7);
+      tl.to("#e1-thF", {"rotation": -14, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 4.7);
+      tl.to("#e1-thB", {"rotation": 20, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 4.7);
+      tl.to("#e1", {"rotation": -86, "svgOrigin": "425.8 0", "duration": 0.32, "ease": "power2.in"}, 4.84);
+      tl.to("#e1", {"y": 0, "duration": 0.32, "ease": "power2.in"}, 4.84);
+      tl.to("#w", {"y": -18, "duration": 0.16, "ease": "power2.out"}, 5.65);
+      tl.to("#w", {"scaleX": -1, "svgOrigin": "477.4 0", "duration": 0.01, "ease": "none"}, 5.78);
+      tl.to("#w", {"y": 25, "duration": 0.16, "ease": "power2.in"}, 5.81);
+      tl.to("#e2", {"x": 477.4, "duration": 1.9, "ease": "none"}, 5.0);
+      tl.fromTo("#e2-thF", {"rotation": 42, "svgOrigin": "0 0"}, {"rotation": -42, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.238, "ease": "sine.inOut"}, 5.0);
+      tl.fromTo("#e2-thB", {"rotation": -42, "svgOrigin": "0 0"}, {"rotation": 42, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.238, "ease": "sine.inOut"}, 5.0);
+      tl.fromTo("#e2-shF", {"rotation": 46, "svgOrigin": "0 0"}, {"rotation": 0, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.238, "ease": "sine.inOut"}, 5.0);
+      tl.fromTo("#e2-shB", {"rotation": 0, "svgOrigin": "0 0"}, {"rotation": 46, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.238, "ease": "sine.inOut"}, 5.0);
+      tl.fromTo("#e2-uaF", {"rotation": -33.6, "svgOrigin": "0 0"}, {"rotation": 33.6, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.238, "ease": "sine.inOut"}, 5.0);
+      tl.fromTo("#e2-uaB", {"rotation": 33.6, "svgOrigin": "0 0"}, {"rotation": -33.6, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.238, "ease": "sine.inOut"}, 5.0);
+      tl.fromTo("#e2-tor", {"rotation": 8, "svgOrigin": "0 0"}, {"rotation": 16, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.238, "ease": "sine.inOut"}, 5.0);
+      tl.fromTo("#e2-head", {"rotation": -3, "svgOrigin": "0 0"}, {"rotation": 3, "yoyo": true, "repeat": 7, "svgOrigin": "0 0", "duration": 0.238, "ease": "sine.inOut"}, 5.0);
+      tl.to("#e2-faF", {"rotation": -34, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.inOut"}, 5.0);
+      tl.to("#e2-faB", {"rotation": -38, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.inOut"}, 5.0);
+      tl.fromTo("#e2", {"y":0}, {"y":-12,"duration":0.119,"ease":"sine.out","yoyo":true,"repeat":15}, 5.0);
+      tl.to("#w-uaF", {"rotation": -118, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 6.6);
+      tl.to("#w-uaF", {"rotation": -104, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 6.66);
+      tl.to("#w-faF", {"rotation": -12, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 6.6);
+      tl.to("#w-faF", {"rotation": -2, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 6.66);
+      tl.to("#w-uaB", {"rotation": -94.4, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 6.6);
+      tl.to("#w-uaB", {"rotation": -86, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 6.66);
+      tl.to("#w-tor", {"rotation": 8, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 6.6);
+      tl.to("#w-tor", {"rotation": 14, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 6.66);
+      tl.to("#w-head", {"rotation": -11, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 6.6);
+      tl.to("#w-head", {"rotation": -4, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 6.66);
+      tl.to("#w", {"x": 482.4, "duration": 0.05, "ease": "power4.out"}, 6.6);
+      tl.to("#w", {"x": 477.4, "duration": 0.25, "ease": "power2.out"}, 6.66);
+      tl.to("#shake", {"x": -7, "duration": 0.04, "ease": "power4.out"}, 6.6);
+      tl.to("#shake", {"x": 0, "duration": 0.18, "ease": "power2.out"}, 6.65);
+      tl.fromTo("#flL", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":1}, 6.6);
+      tl.to("#w-uaF", {"rotation": -118, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 7.1);
+      tl.to("#w-uaF", {"rotation": -104, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 7.16);
+      tl.to("#w-faF", {"rotation": -12, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 7.1);
+      tl.to("#w-faF", {"rotation": -2, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 7.16);
+      tl.to("#w-uaB", {"rotation": -94.4, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 7.1);
+      tl.to("#w-uaB", {"rotation": -86, "svgOrigin": "0 0", "duration": 0.2, "ease": "power2.out"}, 7.16);
+      tl.to("#w-tor", {"rotation": 8, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 7.1);
+      tl.to("#w-tor", {"rotation": 14, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 7.16);
+      tl.to("#w-head", {"rotation": -11, "svgOrigin": "0 0", "duration": 0.05, "ease": "power4.out"}, 7.1);
+      tl.to("#w-head", {"rotation": -4, "svgOrigin": "0 0", "duration": 0.25, "ease": "power2.out"}, 7.16);
+      tl.to("#w", {"x": 482.4, "duration": 0.05, "ease": "power4.out"}, 7.1);
+      tl.to("#w", {"x": 477.4, "duration": 0.25, "ease": "power2.out"}, 7.16);
+      tl.to("#shake", {"x": -7, "duration": 0.04, "ease": "power4.out"}, 7.1);
+      tl.to("#shake", {"x": 0, "duration": 0.18, "ease": "power2.out"}, 7.15);
+      tl.fromTo("#flL", {"opacity":0}, {"opacity":1,"duration":0.06,"yoyo":true,"repeat":1}, 7.1);
+      tl.to("#e2", {"y": -34, "duration": 0.14, "ease": "power2.out"}, 7.15);
+      tl.to("#e2-tor", {"rotation": -18, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 7.15);
+      tl.to("#e2-uaF", {"rotation": -120, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 7.15);
+      tl.to("#e2-uaB", {"rotation": -100, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 7.15);
+      tl.to("#e2-thF", {"rotation": -14, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 7.15);
+      tl.to("#e2-thB", {"rotation": 20, "svgOrigin": "0 0", "duration": 0.14, "ease": "power2.out"}, 7.15);
+      tl.to("#e2", {"rotation": -86, "svgOrigin": "477.4 0", "duration": 0.32, "ease": "power2.in"}, 7.29);
+      tl.to("#e2", {"y": 0, "duration": 0.32, "ease": "power2.in"}, 7.29);
+      tl.to("#w-thF", {"rotation": -16, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w-shF", {"rotation": 0, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w-thB", {"rotation": 17, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w-shB", {"rotation": 0, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w-tor", {"rotation": -2, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w-uaF", {"rotation": 10, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w-faF", {"rotation": -8, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w-uaB", {"rotation": -6, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w-faB", {"rotation": -14, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w-head", {"rotation": -7, "svgOrigin": "0 0", "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#w", {"y": 2, "duration": 0.7, "ease": "power2.inOut"}, 8.0);
+      tl.to("#moon", {"opacity": 1, "duration": 0.7, "ease": "steps(7)"}, 8.2);
+      tl.to("#moonglow", {"opacity": 0.9, "duration": 0.7, "ease": "none"}, 8.2);
+      tl.to("#cam", {"scale": 1.07, "x": -18, "svgOrigin": "960 640", "duration": 10.0, "ease": "none"}, 0);
+      tl.set("#lab0", {"opacity":0}, 0);
+      tl.to("#lab0", {"opacity": 1, "duration": 0.2, "ease": "none"}, 0.15);
+      tl.to("#lab0", {"opacity": 0, "duration": 0.2, "ease": "none"}, 3.0);
+      tl.set("#lab1", {"opacity":0}, 0);
+      tl.to("#lab1", {"opacity": 1, "duration": 0.2, "ease": "none"}, 3.05);
+      tl.to("#lab1", {"opacity": 0, "duration": 0.2, "ease": "none"}, 5.5);
+      tl.set("#lab2", {"opacity":0}, 0);
+      tl.to("#lab2", {"opacity": 1, "duration": 0.2, "ease": "none"}, 5.6);
+      tl.to("#lab2", {"opacity": 0, "duration": 0.2, "ease": "none"}, 8.0);
+      tl.set("#lab3", {"opacity":0}, 0);
+      tl.to("#lab3", {"opacity": 1, "duration": 0.2, "ease": "none"}, 8.05);
+      tl.to("#lab3", {"opacity": 0, "duration": 0.2, "ease": "none"}, 9.4);
+      tl.to("#fade", { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 9.3);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
