@@ -4,9 +4,34 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); os.chdir(ROOT)
 from lux import *
 
-sc = json.load(open('tools/script.json')); tm = json.load(open('tools/timeline.json'))
-for x, (st, du) in zip(sc, tm['scenes']): x['st'], x['dur'] = st, du
-TOTAL = tm['total']
+sc = json.load(open('tools/script.json'))
+TITLE, END = 14, 15
+t = 0.0
+for i, x in enumerate(sc):
+    x['dur'] = round(x['d'] + 0.9, 2) if x['n'] else 3.6
+    if i == TITLE: x['dur'] = round(x['d'] + 2.4, 2)
+    x['st'] = round(t, 2); t += x['dur']
+TOTAL = round(t, 2)
+TAGS = {
+    0: ("Dorian Gray", "24 \u00b7 wants to be famous"),
+    1: ("The problem", "Almost nobody sees him"),
+    2: ("Lord Henry", "Billionaire \u00b7 \u201cbeauty is currency\u201d"),
+    3: ("Basil & Portrait", "App designer \u00b7 builds perfect avatars"),
+    4: ("The fear", "Dorian is terrified of getting old"),
+    5: ("The wish", "The avatar takes every flaw"),
+    6: ("It works", "His posts explode overnight"),
+    7: ("Fame", "10 million followers \u00b7 he never ages"),
+    8: ("The catch", "Every lie cracks the avatar"),
+    9: ("Sibyl", "Streamer \u00b7 he deletes her account"),
+    10: ("The secret", "A locked folder \u00b7 the avatar rots"),
+    11: ("Basil finds it", "He sees what his app became"),
+    12: ("The decision", "Delete the avatar?"),
+    13: ("Bound together", "What happens to one happens to the other"),
+}
+MARKS = []   # (time, kind) sound-effect marks for tools/make_score.py
+# scene index -> art builder (builders keep their original numbers) and the duration its offsets were authored for
+MAP = [0, 1, 2, 3, 14, 4, 5, 6, 7, 8, 9, 10, 11, 15, 12, 13]
+OLD = {0: 3.0, 1: 5.57, 2: 6.23, 3: 5.83, 4: 4.57, 5: 3.0, 6: 5.49, 7: 4.25, 8: 3.0, 9: 4.59, 10: 3.0, 11: 3.0, 12: 3.6, 13: 3.6, 14: 6.0, 15: 6.0}
 def jp(d): return json.dumps(d)
 def tw(sel, props, at, dur, ease='none'): return f'tl.to("{sel}", {jp(dict(props, duration=round(dur,3), ease=ease))}, {round(at,3)});'
 def fr(sel, a, b, at, dur, ease='none', **kw): return f'tl.fromTo("{sel}", {jp(a)}, {jp(dict(b, duration=round(dur,3), ease=ease, **kw))}, {round(at,3)});'
@@ -50,8 +75,10 @@ def gala(i, st, dur, counter=False):
     js.append(f'tl.fromTo("#dor{i}", {{"y":0}}, {{"y":-5,"duration":0.6,"ease":"sine.inOut","yoyo":true,"repeat":{int(dur/0.6)}}}, {round(st,3)});')
     return svg, js
 
-def stage(i, st, dur):
-    S = lambda o: st + o; E = st + dur
+def stage(idx, st, dur):
+    i = MAP[idx]
+    scale = dur / OLD[i]
+    S = lambda o: st + o*scale; E = st + dur
     svg = []; js = []
     if i in (0, 6):
         svg, js = gala(i, st, dur)
@@ -209,8 +236,39 @@ def stage(i, st, dur):
                 '<text x="540" y="1300" text-anchor="middle" font-size="40" font-family="Inter" font-weight="500" fill="#c9ccd2">Inspired by The Picture of Dorian Gray</text>',
                 '<text x="540" y="1356" text-anchor="middle" font-size="40" font-family="Inter" font-weight="500" fill="#c9ccd2">by Oscar Wilde (1890), public domain</text>']
         js += flicker('cd13', 190, S(0), dur)
+    if i == 14:   # fear of ageing: mirror portrait with an aged ghost flickering in, hourglass running out
+        svg += [wall(i), bokeh(i, 14), portrait('p14', 540, 780, 720, 960, 'both', seed=14), '<rect x="0" y="1560" width="1080" height="360" fill="url(#floorG)"/>']
+        hg = ('<g transform="translate(170,1330)"><rect x="-70" y="-150" width="140" height="18" rx="4" fill="url(#goldF)"/><rect x="-70" y="132" width="140" height="18" rx="4" fill="url(#goldF)"/>'
+              '<polygon points="-56,-132 56,-132 6,0 56,132 -56,132 -6,0" fill="#cfe7ff" opacity="0.12" stroke="#e9c46a" stroke-width="5"/>'
+              '<polygon id="sandT14" points="-46,-124 46,-124 5,-8 -5,-8" fill="#f1d38b"/><polygon id="sandB14" points="-50,126 50,126 0,60" fill="#f1d38b"/>'
+              '<line x1="0" y1="-8" x2="0" y2="120" stroke="#f1d38b" stroke-width="4" opacity="0.85"/></g>')
+        svg += [hg, man('dor14', 880, 1880, 1.45, hat=False, fill='#0c1018', rim='#f0c070', flip=True)]
+        js += [fr('#sandT14', O('0 -8', scaleY=1), O('0 -8', scaleY=0.12), S(0.2), dur-0.5, 'none'),
+               fr('#sandB14', O('0 126', scaleY=0.12), O('0 126', scaleY=1), S(0.2), dur-0.5, 'none'),
+               fr('#p14ag', {'opacity': 0.0}, {'opacity': 0.55}, S(0.9), 0.8, 'sine.inOut', yoyo=True, repeat=int(dur/0.8))]
+    if i == 15:   # bound together: split portrait linked to Dorian by a red thread, cracks creep over him
+        svg += [wall(i), bokeh(i, 12), portrait('p15', 540, 640, 600, 780, 'split', seed=15), '<rect x="0" y="1560" width="1080" height="360" fill="url(#floorG)"/>',
+                '<line x1="540" y1="1030" x2="540" y2="1330" stroke="#e00000" stroke-width="16" opacity="0.28" filter="url(#blur6)"/><line x1="540" y1="1030" x2="540" y2="1330" stroke="#e00000" stroke-width="5"/>',
+                man('dor15', 540, 1840, 1.2, hat=False, fill='#0c1018', rim='#f0c070'), cracks('dc15', 430, 1200, 220, 600, n=10, seed=21),
+                '<circle id="pl15" cx="540" cy="1030" r="13" fill="#ff5a4a"/><circle id="plg15" cx="540" cy="1030" r="44" fill="url(#redG)"/>']
+        js += [fr('#pl15', {'y': 0}, {'y': 300}, S(0.3), 0.7, 'none', repeat=int(dur/0.7)), fr('#plg15', {'y': 0}, {'y': 300}, S(0.3), 0.7, 'none', repeat=int(dur/0.7))]
+        for k in range(14): js.append(fr(f'#p15cr{k}', {'opacity': 0}, {'opacity': 1}, S(0.4 + 0.15*k), 0.1, 'steps(3)'))
+        for k in range(10): js.append(fr(f'#dc15{k}', {'opacity': 0}, {'opacity': 1}, S(2.4 + 0.3*k), 0.12, 'steps(3)'))
+        js += [tw('#p15eye', {'opacity': 1}, S(0.8), 1.0), fr('#dor15', {'x': -3}, {'x': 3, 'yoyo': True, 'repeat': 24, 'duration': 0.05}, S(4.6), 0.05)]
+    # sound-effect marks
+    if i == 0: MARKS.extend((S(t_), 'shutter') for t_ in (0.5, 0.9, 1.3, 1.7))
+    if i == 3: MARKS.append((S(1.3), 'whoosh'))
+    if i == 5: MARKS.append((S(0.0), 'hit'))
+    if i == 6: MARKS.extend((st + 0.4 + 0.33*k_, 'shutter') for k_ in range(int((dur-1.0)/0.33)))
+    if i == 7: MARKS.extend((S(0.7 + k_*0.95 + 0.1), 'crack') for k_ in range(3))
+    if i == 8: MARKS.append((S(1.5), 'glitch'))
+    if i == 9: MARKS.extend([(S(0.55), 'lock'), (S(1.4), 'crack'), (S(2.2), 'crack')])
+    if i == 10: MARKS.append((S(0.9), 'stab'))
+    if i == 15: MARKS.extend([(S(0.2), 'hit')] + [(S(2.4 + 0.3*k_), 'crack') for k_ in (0, 3, 6, 9)])
+    if i == 12: MARKS.append((S(0.1), 'boom'))
+    if i == 13: MARKS.append((S(0.0), 'tail'))
     # slow push-in
-    js.append(fr(f'#cam{i}', {'scale': 1, 'x': 0}, {'scale': 1.06, 'x': -10}, S(0), dur+0.3, 'none', svgOrigin='540 960'))
+    js.append(fr(f'#cam{idx}', {'scale': 1, 'x': 0}, {'scale': 1.06, 'x': -10}, S(0), dur+0.3, 'none', svgOrigin='540 960'))
     return ''.join(svg), js
 
 # ---------- captions: 3-5 words per page, spoken word highlighted ----------
@@ -229,7 +287,7 @@ def captions():
         for pg in pages:
             pid = f'cp{k}'; k += 1
             spans = ''.join(f'<span id="{pid}w{n}" class="w">{html.escape(words[j].upper())}</span> ' for n, j in enumerate(pg))
-            html_pages.append(f'<div id="{pid}" class="capp{" top" if i == 12 else ""}">{spans}</div>')
+            html_pages.append(f'<div id="{pid}" class="capp{" top" if i == TITLE else ""}">{spans}</div>')
             recs.append((pid, pg, times, times[pg[0]][0] - 0.04, times[pg[-1]][1] + 0.18))
     for n, (pid, pg, times, a, b) in enumerate(recs):
         if n + 1 < len(recs): b = min(b, recs[n+1][3] - 0.01)
@@ -242,6 +300,12 @@ def captions():
     return ''.join(html_pages), js
 
 caps_html, caps_js = captions()
+tags_html = ''.join(f'<div id="tg{i}" class="tag abs clip" data-start="{sc[i]["st"]}" data-duration="{sc[i]["dur"]}" data-track-index="{40+i}"><div class="tl"></div><div class="tn">{html.escape(a)}</div><div class="ts">{html.escape(b)}</div></div>' for i, (a, b) in TAGS.items())
+tags_js = []
+for i in TAGS:
+    t_a, t_d = sc[i]['st'], sc[i]['dur']
+    tags_js.append(f'tl.fromTo("#tg{i}", {{"opacity":0,"y":16}}, {{"opacity":1,"y":0,"duration":0.45,"ease":"power2.out"}}, {round(t_a+0.4,3)});')
+    tags_js.append(f'tl.to("#tg{i}", {{"opacity":0,"duration":0.3,"ease":"power1.in"}}, {round(t_a+t_d-0.3,3)});')
 divs = []; auds = []; js = []
 for i, x in enumerate(sc):
     st, du = x['st'], x['dur']
@@ -274,6 +338,10 @@ page = f'''<!doctype html>
       .capp {{ position:absolute; left:30px; width:1020px; top:1170px; text-align:center; opacity:0; font-family:"Archivo Black","Inter",sans-serif; font-size:84px; line-height:1.08; text-transform:uppercase; transform:skewX(-7deg); }}
       .capp.top {{ top:1500px; }}
       .w {{ color:rgba(255,255,255,0.4); -webkit-text-stroke:14px #000; paint-order:stroke fill; text-shadow:0 6px 18px rgba(0,0,0,0.65); }}
+      .tag {{ position:absolute; left:50px; width:980px; top:1420px; height:170px; text-align:center; opacity:0; background:rgba(4,6,10,0.62); border-radius:22px; padding-top:20px; }}
+      .tag .tl {{ width:140px; height:4px; margin:0 auto 10px; background:#e0b050; border-radius:2px; }}
+      .tag .tn {{ font-family:"Playfair Display",serif; font-style:italic; font-weight:800; font-size:64px; line-height:1.1; color:#f2d27a; }}
+      .tag .ts {{ font-family:"Inter",sans-serif; font-weight:600; font-size:31px; letter-spacing:0.08em; text-transform:uppercase; color:#e8e4da; margin-top:6px; }}
       #vig {{ inset:0; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.72) 100%); }}
       #grain {{ inset:0; opacity:0.07; }}
       #fade {{ inset:0; background:#000; opacity:0; }}
@@ -286,6 +354,7 @@ page = f'''<!doctype html>
       <svg id="dust" class="abs clip" data-start="0" data-duration="{TOTAL}" data-track-index="20" viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px" data-layout-allow-overflow>{dust}</svg>
       <div id="vig" data-layout-allow-occlusion class="abs clip" data-start="0" data-duration="{TOTAL}" data-track-index="21"></div>
       <svg id="grain" class="abs clip" data-layout-allow-occlusion data-start="0" data-duration="{TOTAL}" data-track-index="22" viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px"><rect width="1080" height="1920" filter="url(#grain)"/></svg>
+      {tags_html}
       <div id="caps" class="abs clip" data-start="0" data-duration="{TOTAL}" data-track-index="23" style="left:0;top:0;width:1080px;height:1920px">{caps_html}</div>
       <div id="fade" class="abs clip" data-start="0" data-duration="{TOTAL}" data-track-index="24"></div>
       <audio id="score" src="assets/score.wav" data-start="0" data-duration="{TOTAL}" data-track-index="30" data-volume="0.42"></audio>
@@ -296,6 +365,7 @@ page = f'''<!doctype html>
 {chr(10).join(dustjs)}
 {chr(10).join(j for j in js if j)}
 {chr(10).join('      '+l for l in caps_js)}
+{chr(10).join('      '+l for l in tags_js)}
       tl.to("#fade", {{ opacity: 1, duration: 0.9, ease: "power1.inOut" }}, {round(TOTAL-0.9,2)});
       window.__timelines = window.__timelines || {{}};
       window.__timelines["main"] = tl;
@@ -305,4 +375,5 @@ page = f'''<!doctype html>
 </html>
 '''
 open('index.html', 'w').write(page)
+json.dump({'total': TOTAL, 'marks': sorted(MARKS), 'scenes': [(x['st'], x['dur']) for x in sc]}, open('tools/timeline.json', 'w'))
 print('scenes', len(sc), 'total', TOTAL, 'bytes', len(page))

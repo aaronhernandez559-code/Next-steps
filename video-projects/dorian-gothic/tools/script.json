@@ -1,85 +1,65 @@
 [
  {
-  "k": "Every era has a mirror",
-  "t": "BE SEEN",
-  "n": "Everyone wants to be seen.",
-  "d": 1.621333
+  "n": "Everyone wants to be seen. Dorian Gray, twenty-four, wants it more than anyone.",
+  "d": 4.736
  },
  {
-  "k": "Dorian Gray, 24",
-  "t": "TWO HUNDRED FOLLOWERS",
-  "n": "Dorian Gray has two hundred followers, and a face that could change everything.",
-  "d": 4.672
+  "n": "He posts every day to two hundred followers, and he believes his face is his only gift.",
+  "d": 5.141333
  },
  {
-  "k": "Lord Henry",
-  "t": "BEAUTY IS CURRENCY",
-  "n": "Then billionaire Lord Henry whispers a dangerous idea: beauty is the only currency.",
-  "d": 5.333333
+  "n": "At a party, a powerful billionaire named Lord Henry notices him, and shares a dangerous secret: beauty is the only currency, and it fades.",
+  "d": 8.853333
  },
  {
-  "k": "The app",
-  "t": "PORTRAIT",
-  "n": "His friend Basil builds an app called Portrait. It turns you into the perfect avatar.",
-  "d": 4.928
+  "n": "Henry's friend Basil designs apps. His newest is called Portrait. It builds a perfect digital avatar of you.",
+  "d": 7.04
  },
  {
-  "k": "Dorian",
-  "t": "THE WISH",
-  "n": "And Dorian makes a wish. Let the avatar take the damage.",
-  "d": 3.669333
+  "n": "Dorian studies his flawless avatar, and he is terrified of getting old.",
+  "d": 4.373333
  },
  {
-  "k": "The wish comes true",
-  "t": "IT WORKS",
-  "n": "The wish comes true.",
-  "d": 1.322667
- },
- {
-  "k": "Followers",
-  "t": "10,000,000",
-  "n": "Ten million followers. Every door opens. He never ages. He never slips.",
+  "n": "So he makes a wish: let the avatar take every flaw, and let me stay perfect.",
   "d": 4.586667
  },
  {
-  "k": "Every lie",
-  "t": "THE COST",
-  "n": "But every lie, every cruelty, lands on the avatar.",
-  "d": 3.349333
+  "n": "The wish comes true. Overnight, his posts explode.",
+  "d": 3.093333
  },
  {
-  "k": "Sibyl",
-  "t": "DELETED",
-  "n": "Sibyl loved him. He deleted her.",
-  "d": 2.026667
+  "n": "Ten million followers. Brand deals. Every door opens. And he never ages, and never slips.",
+  "d": 5.824
  },
  {
-  "k": "The avatar",
-  "t": "ROTTING",
-  "n": "Locked away in a private folder, the avatar begins to rot.",
-  "d": 3.690667
+  "n": "But there is a catch. Every lie he tells, and every person he hurts, leaves a crack on the avatar instead of on him.",
+  "d": 6.613333
  },
  {
-  "k": "Basil",
-  "t": "FOUND IT",
-  "n": "Then Basil finds it.",
-  "d": 1.450667
+  "n": "Sibyl, a young streamer, truly loves him. When she becomes an embarrassment, Dorian deletes her account, and her whole world online disappears.",
+  "d": 8.448
  },
  {
-  "k": "Cannot be undone",
-  "t": "NO UNDO",
-  "n": "Some things can't be deleted.",
-  "d": 1.664
+  "n": "Alone in a locked, private folder, the avatar begins to rot. Only Dorian can see it.",
+  "d": 5.461333
  },
  {
-  "k": "Coming soon",
-  "t": "DORIAN",
+  "n": "Then Basil finds the folder, and sees what his app has become.",
+  "d": 3.733333
+ },
+ {
+  "n": "Panicking, Dorian decides to destroy the avatar before anyone learns the truth.",
+  "d": 4.864
+ },
+ {
+  "n": "But the avatar and Dorian are bound together. Whatever happens to one, happens to the other. Some things can't be deleted.",
+  "d": 7.125333
+ },
+ {
   "n": "Dorian. Everything you post stays with you.",
   "d": 2.389333
  },
  {
-  "k": "",
-  "t": "COMING SOON",
   "n": "",
   "d": 0
  }
