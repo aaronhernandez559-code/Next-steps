@@ -65,3 +65,13 @@ Live app: https://aaronhernandez559-code.github.io/Next-steps/trust-guide/
 2. Open the site in Safari, tap Share, then **Add to Home Screen**.
 
 Note: the chime won't sound if the iPhone's silent switch is on, or if the screen is locked when the timer ends.
+
+## First Car Finder
+
+An interactive chart of used cars and small trucks for sale under $5,000 within about 75 miles of Visalia, CA, in `car-finder/index.html`.
+
+- Each dot is one vehicle, plotted by asking price and a reliability score that is adjusted for mileage and title problems.
+- Tap a dot or a row to see mileage, location, seller contact and a link to the listing's photos.
+- Listings were checked on December 20, 2026 and sell quickly, so confirm a vehicle is still available before going to see it.
+
+Live app: https://aaronhernandez559-code.github.io/Next-steps/car-finder/

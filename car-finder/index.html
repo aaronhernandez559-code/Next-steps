@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First car finder</title>
+<meta name="claude:search" content="An interactive scatter chart of used cars and small trucks for sale under $5,000, plotting asking price against a reliability score adjusted for mileage. Tap a dot or a row to see the vehicle's mileage, location, seller contact and a link to its photos. Plain grotesk type on stone with brick red accents, like a ruled planning sheet. Also a used car comparison, first car shortlist, price versus reliability plot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#eeeae4);--mut:light-dark(#5c5750,#a7a199);--pan:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#3a3531);--acc:#c8371e;--dl:light-dark(#1f5f8b,#6fb0e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.05;font-weight:800;margin:6px 0 10px;max-width:22ch}
+h2{font-size:22px;margin:0 0 10px}
+p{margin:0 0 10px;max-width:70ch}
+a{color:var(--acc)}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mut);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:10px 0 4px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+</style>
+<div class="top"><span>Within about 75 miles of Visalia, Fresno to Bakersfield</span><span>Listings checked Dec 20, 2026</span></div>
+<h1>A 2007 Camry Solara, 2006 Corolla and 1996 T100 score highest under $5,000</h1>
+<p>Each dot is one vehicle for sale. Higher means more reliable once mileage is counted. Tap a dot or a row for mileage, location, contact and photos.</p>
+<div class="key">
+<span><i class="dot" style="background:var(--acc)"></i>Private seller</span>
+<span><i class="dot" style="background:var(--dl)"></i>Dealer</span>
+<span><i class="dot" style="border:3px solid var(--ink)"></i>Pickup truck</span>
+</div>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:8px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.chart{background:var(--pan);border:1px solid var(--line);padding:8px}
+svg{display:block;width:100%;height:440px}
+svg text{fill:var(--mut);font-size:12px}
+.pt{cursor:pointer}
+.pt circle{stroke:var(--pan);stroke-width:2}
+.pt.sel circle{stroke:var(--ink);stroke-width:3}
+.pt text{fill:#fff;font-weight:700;font-size:11px;pointer-events:none}
+#det{background:var(--pan);border:1px solid var(--line);padding:18px;align-self:start}
+#det h3{font-size:24px;line-height:1.1;margin:0 0 6px}
+.big{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 12px}
+.big b{display:block;font-size:26px;line-height:1.1}
+.big small{color:var(--mut);font-size:13px}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;margin:0 0 14px;font-size:15px}
+dt{color:var(--mut)}dd{margin:0}
+.warn{color:var(--acc);font-weight:700}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;margin:0 8px 8px 0}
+.note{font-size:13px;color:var(--mut)}
+</style>
+<div class="wrap">
+<div class="chart"><svg id="sv" role="img" aria-label="Price versus reliability scatter chart"></svg></div>
+<aside id="det" aria-live="polite"></aside>
+</div>
+
+<style>
+.tbl{margin-top:28px}
+table{width:100%;border-collapse:collapse;background:var(--pan);border:1px solid var(--line)}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:13px;color:var(--mut);font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.sel{background:light-dark(#f6efe9,#2c2622)}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;margin-right:6px}
+.bar{height:8px;background:var(--line);margin-top:4px}.bar i{display:block;height:100%;background:var(--ink)}
+</style>
+<section class="tbl">
+<h2>All 20 vehicles, most reliable first</h2>
+<table class="stack"><thead><tr><th>Vehicle</th><th>Price</th><th>Miles</th><th>Reliability</th><th>Where</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+
+<style>
+.how{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.how div{background:var(--pan);border:1px solid var(--line);padding:16px}
+.how h3{margin:0 0 6px;font-size:17px}
+.how p{font-size:15px}
+</style>
+<section class="how">
+<div><h3>How the score works</h3><p>Each model starts with a base score out of 10 for its general reliability reputation. It loses 0.5 points for every 25,000 miles over 100,000, 1.5 points for a salvage title, and 0.5 points for a problem the seller mentions. This is Claude's estimate, not a rating from a testing organization.</p></div>
+<div><h3>Watch for</h3><p>Ford Fiestas and Focuses from 2012 on with an automatic often have trouble with the PowerShift transmission. Nissan Sentras use a CVT that can fail at high mileage. A salvage title means the car was once totaled, and it can be harder to insure.</p></div>
+<div><h3>Before you buy</h3><p>Ask the seller for the smog certificate, which California sellers must provide. Get a mechanic's pre-purchase inspection, and check the VIN with a history report. Listings sell fast, so confirm the car is still available.</p></div>
+</section>
+</main>
+
+<script>
+{
+const B=4,D=5,L=new Map;
+const V=[
+{n:"2007 Toyota Camry Solara SLE",t:"car",p:4999,m:117146,b:8.5,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"V6, automatic",x:"2-door (coupe or convertible, ask which). Lowest miles of the reliable picks, but a V6 uses more gas.",u:"https://www.cars.com/vehicledetail/a641339d-50be-4feb-a7f1-6811fab43385/"},
+{n:"2006 Toyota Corolla CE",t:"car",p:4570,m:164901,b:9,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"1.8L 4-cyl",x:"Sedan. One of the most dependable small cars made, and good on gas.",u:"https://www.cars.com/vehicledetail/a5d04982-5124-4d74-8be3-2f45319ec3dc/"},
+{n:"2007 Pontiac Vibe",t:"car",p:4999,m:165009,b:8.5,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"1.8L 4-cyl (Toyota engine)",x:"Hatchback built by Toyota, the twin of the Toyota Matrix.",u:"https://www.cars.com/vehicledetail/4ed42521-e932-48d2-b404-c69970721c1b/"},
+{n:"2005 Kia Spectra EX",t:"car",p:4999,m:47643,b:5.5,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"2.0L 4-cyl",x:"Very low miles for its age. Ask for a Carfax to confirm the odometer.",u:"https://www.cars.com/vehicledetail/284ac9b9-f70b-4a99-88ad-7224622d8ae2/"},
+{n:"1991 Toyota Pickup",t:"truck",p:2500,m:240772,b:8.5,ip:.5,s:"Private",loc:"Fresno",c:"Tap \u201cshow contact info\u201d on the listing",ti:"Clean",eng:"V6, manual",x:"Runs and drives well, A/C works, but the clutch is starting to slip, so budget for a clutch job.",u:"https://www.craigslist.org/view/d/fresno-classic-1991toyota-pickup-2500/e4vWEiw3wq2YZ4e98mhs2R"},
+{n:"2015 Chevy Sonic LT",t:"car",p:3999,m:170900,b:6,s:"Dealer",loc:"Max's Motors, 3900 Buck Owens Blvd, Bakersfield",c:"Craigslist reply (no phone listed)",ti:"Clean",eng:"4-cyl, automatic",x:"Price includes tax, transfer and fees. A/C and heat work.",u:"https://www.craigslist.org/view/d/bakersfield-2015-chevrolet-sonic-lt-low/63KLxReLupXfjiPJ4BMg8j"},
+{n:"1996 Toyota T100 ext. cab",t:"truck",p:4350,m:160600,b:9,s:"Private",loc:"Clovis",c:"Craigslist reply (no phone listed)",ti:"Clean",eng:"V6, automatic",x:"New timing belt and water pump, A/C works, passed smog, good tires.",u:"https://www.craigslist.org/view/d/clovis-1996-toyota-t100-extended-cab/b4z216EE5m1hAtujrfXdD6"},
+{n:"2005 Scion tC coupe",t:"car",p:4500,m:148408,b:8.5,s:"Private",loc:"Porterville",c:"Tap \u201cshow contact info\u201d on the listing",ti:"Clean",eng:"2.4L 4-cyl, 5-speed manual",x:"2-door. Daily driver with A/C and sunroof. Seller says it runs well. No photos posted, so ask for some.",u:"https://www.craigslist.org/view/d/porterville-toyota-scion-tc/pmHx8yXe4B923YuLH8Ur1f"},
+{n:"2009 Honda Civic LX coupe",t:"car",p:4927,m:189346,b:8.5,s:"Dealer",loc:"Fresno",c:"Dealer listed on iSeeCars (search page)",ti:"Not stated",eng:"4-cyl",x:"2-door. Ask the dealer for a Carfax and any warranty.",u:"https://www.iseecars.com/used_cars-t10497-under-5000-visalia-ca"},
+{n:"2012 Honda Civic LX",t:"car",p:5000,m:209467,b:8.5,s:"Private",loc:"Dinuba",c:"Craigslist reply (no phone listed)",ti:"Clean",eng:"4-cyl, manual",x:"Sedan. Seller has the smog certificate. Says it is in good condition.",u:"https://www.craigslist.org/view/d/parlier-2012-honda-civic-lx/ax4XEHdEhQ2QuEQqMp1o8b"},
+{n:"2009 Honda Civic EX coupe",t:"car",p:4200,m:220000,b:8.5,s:"Private",loc:"Kingsburg",c:"Craigslist reply (no phone listed)",ti:"Clean",eng:"4-cyl, automatic",x:"2-door. About $1,500 of front-end work in 2025. A/C works, smog done, tags good through 2027.",u:"https://www.craigslist.org/view/d/kingsburg-2009-honda-civic-ex-door-coupe/9he5Sr65CbRNYew2Y19a38"},
+{n:"2009 Toyota Corolla",t:"car",p:4500,m:183245,b:9,sv:1,s:"Private",loc:"Fresno",c:"559-612-9943 (number written in the listing)",ti:"Salvage",eng:"4-cyl, automatic",x:"Passed smog, 2027 tags, cold A/C, Bluetooth, maintenance up to date.",u:"https://www.craigslist.org/view/d/fresno-toyota-corolla/kP9s1W1tPqLa7Hy1FTDmKS"},
+{n:"2008 Ford Focus SE",t:"car",p:4060,m:137928,b:6.5,s:"Dealer",loc:"Fresno",c:"Dealer listed on iSeeCars (search page)",ti:"Not stated",eng:"4-cyl",x:"This year has a regular automatic, not the troubled PowerShift.",u:"https://www.iseecars.com/used_cars-t10497-under-5000-visalia-ca"},
+{n:"2006 Honda Civic LX",t:"car",p:4999,m:199375,b:7.5,s:"Dealer",loc:"786 Auto Sales, 3565 E Belmont Ave, Fresno",c:"559-444-0786 \u00b7 Mon\u2013Sat 10am\u20136:30pm",ti:"Not stated",eng:"1.8L 4-cyl, automatic",x:"Sedan. 2006\u201308 Civics can crack the engine block, so ask about coolant leaks.",u:"https://www.cars.com/vehicledetail/4107b69f-d42f-427c-a484-03be043b8758/"},
+{n:"2012 Chevy Sonic LS",t:"car",p:4565,m:126490,b:6,s:"Dealer",loc:"Fresno",c:"Dealer listed on iSeeCars (search page)",ti:"Not stated",eng:"4-cyl",x:"Hatchback. Lower mileage than most here.",u:"https://www.iseecars.com/used_cars-t10497-under-5000-visalia-ca"},
+{n:"2000 Toyota Corolla CE",t:"car",p:3265,m:297232,b:9,s:"Dealer",loc:"Fresno",c:"Dealer listed on iSeeCars (search page)",ti:"Not stated",eng:"1.8L 4-cyl",x:"Cheapest Toyota here, but nearly 300,000 miles.",u:"https://www.iseecars.com/used_cars-t10497-under-5000-visalia-ca"},
+{n:"2006 Honda Civic coupe",t:"car",p:3000,m:166067,b:7.5,sv:1,s:"Private",loc:"Fresno",c:"Craigslist reply (text or call the number in the listing)",ti:"Salvage",eng:"4-cyl, automatic",x:"2-door. Seller says it runs great, A/C and heat work.",u:"https://www.craigslist.org/view/d/fresno-2006-civic/pk52kpJ99n5nykcYhRr53r"},
+{n:"2012 Nissan Sentra 2.0 S",t:"car",p:4900,m:146553,b:5,s:"Dealer",loc:"Fresno",c:"Dealer listed on iSeeCars (search page)",ti:"Not stated",eng:"4-cyl, CVT automatic",x:"CVT transmissions in this era can fail at high mileage.",u:"https://www.iseecars.com/used_cars-t10497-under-5000-visalia-ca"},
+{n:"2017 Ford Focus SE",t:"car",p:4500,m:109000,b:4,s:"Private",loc:"Tulare (seller: Gurjit)",c:"\u201cContact Seller\u201d button on Cars.com",ti:"Not stated",eng:"4-cyl",x:"Lowest mileage here. If it's an automatic, it has the PowerShift transmission.",u:"https://www.cars.com/vehicledetail/3b4993fa-008d-4890-bac6-4f138801fe12/"},
+{n:"2016 Ford Fiesta SE",t:"car",p:5000,m:140000,b:4,s:"Private",loc:"Tulare",c:"Craigslist reply (no phone listed)",ti:"Clean",eng:"4-cyl, automatic (PowerShift)",x:"Dealer-maintained, tires and brakes up to date. Price is OBO.",u:"https://www.craigslist.org/view/d/tulare-2016-ford-fiesta/fwTwAriyPHzVnohad9JWiB"}
+];
+const sc=v=>Math.max(1,Math.round((v.b-Math.min(4,Math.max(0,v.m-1e5)/25e3*.5)-(v.sv?1.5:0)-(v.ip||0))*10)/10);
+V.forEach(v=>v.r=sc(v));V.sort((a,b)=>b.r-a.r);V.forEach((v,i)=>v.i=i+1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=q=>document.querySelector(q),f=n=>n.toLocaleString("en-US"),col=v=>v.s=="Dealer"?"var(--dl)":"var(--acc)";
+let cur=V[0];
+function show(v){cur=v;
+$("#det").innerHTML=`<h3><span class="n" style="background:${col(v)}">${v.i}</span>${esc(v.n)}</h3>
+<div class="big"><div><b>$${f(v.p)}</b><small>asking</small></div><div><b>${f(v.m)}</b><small>miles</small></div><div><b>${v.r}/10</b><small>reliability</small></div></div>
+<dl><dt>Seller</dt><dd>${esc(v.s)}</dd><dt>Location</dt><dd>${esc(v.loc)}</dd><dt>Contact</dt><dd>${esc(v.c)}</dd><dt>Title</dt><dd class="${v.ti=="Salvage"?"warn":""}">${esc(v.ti)}</dd><dt>Engine</dt><dd>${esc(v.eng)}</dd><dt>Notes</dt><dd>${esc(v.x)}</dd></dl>
+<a class="btn" href="${esc(v.u)}" target="_blank" rel="noopener">See photos and full listing</a>
+<p class="note">Photos can't be shown inside this page, so the button opens the listing where they're posted.</p>`;
+document.querySelectorAll(".pt,tbody tr").forEach(e=>e.classList.toggle("sel",+e.dataset.i==v.i));}
+$("#rows").innerHTML=V.map(v=>`<tr data-i="${v.i}"><td><span class="n" style="background:${col(v)}">${v.i}</span>${esc(v.n)}</td><td>$${f(v.p)}</td><td>${f(v.m)}</td><td>${v.r}<div class="bar"><i style="width:${v.r*10}%"></i></div></td><td>${esc(v.loc.split(",").pop().replace(/\s*\(.*\)/,"").trim())} \u00b7 ${esc(v.s)}</td></tr>`).join("");
+$("#rows").addEventListener("click",e=>{const r=e.target.closest("tr");if(r){show(V[r.dataset.i-1]);if(innerWidth<860)$("#det").scrollIntoView({behavior:"smooth"})}});
+const sv=$("#sv");
+function draw(){const W=sv.clientWidth,H=sv.clientHeight,ml=40,mr=18,mt=14,mb=40,x0=2500,x1=5000,y0=2,y1=9;
+const X=p=>ml+(p-x0)/(x1-x0)*(W-ml-mr),Y=r=>mt+(y1-r)/(y1-y0)*(H-mt-mb);
+let g="";for(let p=2500;p<=5000;p+=500)g+=`<line x1="${X(p)}" x2="${X(p)}" y1="${mt}" y2="${H-mb}" stroke="var(--line)"/><text x="${X(p)}" y="${H-mb+18}" text-anchor="middle">$${f(p)}</text>`;
+for(let r=2;r<=9;r++)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(r)}" y2="${Y(r)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(r)+4}" text-anchor="end">${r}</text>`;
+g+=`<text x="${(W+ml)/2}" y="${H-4}" text-anchor="middle">Asking price</text><text transform="translate(12 ${(H-mb+mt)/2}) rotate(-90)" text-anchor="middle">Reliability score</text>`;
+const pts=V.map(v=>{let cx=X(v.p),cy=Y(v.r);return{v,cx,cy}});
+pts.forEach((a,i)=>pts.slice(0,i).forEach(b=>{if(Math.hypot(a.cx-b.cx,a.cy-b.cy)<22)a.cx+=a.cx>W-60?-22:22}));
+g+=pts.map(({v,cx,cy})=>`<g class="pt" data-i="${v.i}" tabindex="0" role="button" aria-label="${esc(v.n)}, $${f(v.p)}, reliability ${v.r}"><circle cx="${cx}" cy="${cy}" r="11" fill="${col(v)}" ${v.t=="truck"?'stroke="var(--ink)" style="stroke:var(--ink);stroke-width:3"':""}/><text x="${cx}" y="${cy+4}" text-anchor="middle">${v.i}</text></g>`).join("");
+sv.innerHTML=g;show(cur);}
+sv.addEventListener("click",e=>{const g=e.target.closest(".pt");if(g){show(V[g.dataset.i-1]);if(innerWidth<860)$("#det").scrollIntoView({behavior:"smooth"})}});
+sv.addEventListener("keydown",e=>{const g=e.target.closest(".pt");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();show(V[g.dataset.i-1])}});
+addEventListener("claude:export",e=>e.detail.setRows("#rows",V.map(v=>({Vehicle:v.n,Price:"$"+f(v.p),Miles:f(v.m),Reliability:v.r,Seller:v.s,Location:v.loc,Contact:v.c,Title:v.ti,Listing:v.u}))));
+const ro=new ResizeObserver(draw);ro.observe(sv);
+}
+</script>
+</body>
+</html>
