@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#eeeae4);--mut:light-dark(#5c5750,#a7a199);--pan:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#3a3531);--acc:#c8371e;--dl:light-dark(#1f5f8b,#6fb0e0)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#eeeae4);--mut:light-dark(#5c5750,#a7a199);--pan:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#3a3531);--acc:#c8371e;--dl:light-dark(#1f5f8b,#6fb0e0);--az:light-dark(#2e8b3e,#5cc36d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -29,12 +29,13 @@ button{font:inherit;color:inherit}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
 </style>
-<div class="top"><span>Within about 75 miles of Visalia, Fresno to Bakersfield</span><span>Listings checked Dec 20, 2026</span></div>
+<div class="top"><span>Within about 75 miles of Visalia, CA and of Williams, AZ</span><span>Listings checked Dec 20, 2026</span></div>
 <h1>A 2007 Camry Solara, 2006 Corolla and 1996 T100 score highest under $5,000</h1>
-<p>Each dot is one vehicle for sale. Higher means more reliable once mileage is counted. Tap a dot or a row for mileage, location, contact and photos.</p>
+<p>Each dot is one vehicle for sale. Higher means more reliable once mileage is counted. Green dots are around Williams, AZ. Tap a dot or a row for mileage, location, contact and photos.</p>
 <div class="key">
 <span><i class="dot" style="background:var(--acc)"></i>Private seller</span>
 <span><i class="dot" style="background:var(--dl)"></i>Dealer</span>
+<span><i class="dot" style="background:var(--az)"></i>Near Williams, AZ</span>
 <span><i class="dot" style="border:3px solid var(--ink)"></i>Pickup truck</span>
 </div>
 
@@ -75,7 +76,7 @@ tbody tr:hover,tbody tr.sel{background:light-dark(#f6efe9,#2c2622)}
 .bar{height:8px;background:var(--line);margin-top:4px}.bar i{display:block;height:100%;background:var(--ink)}
 </style>
 <section class="tbl">
-<h2>All 20 vehicles, most reliable first</h2>
+<h2>All 24 vehicles, most reliable first</h2>
 <table class="stack"><thead><tr><th>Vehicle</th><th>Price</th><th>Miles</th><th>Reliability</th><th>Where</th></tr></thead><tbody id="rows"></tbody></table>
 </section>
 
@@ -96,6 +97,10 @@ tbody tr:hover,tbody tr.sel{background:light-dark(#f6efe9,#2c2622)}
 {
 const B=4,D=5,L=new Map;
 const V=[
+{n:"1995 Chevy S-10",t:"truck",az:1,p:3000,m:150000,b:7,s:"Private",loc:"Prescott Valley, AZ",c:"Craigslist reply (no phone listed)",ti:"Clean",eng:"4-cyl, automatic",x:"The only 4-cylinder small truck found. Seller says no leaks or mechanical problems. Dent on the bed and a torn seat.",u:"https://www.craigslist.org/view/d/prescott-valley-1995-chevy-s10/eYj9mdw6o3uY7k5JmHUNtM"},
+{n:"2013 Honda Civic HF",t:"car",az:1,p:4500,m:223000,b:8.5,s:"Private",loc:"Prescott Valley, AZ",c:"Craigslist reply (no phone listed)",ti:"Clean",eng:"1.8L 4-cyl, automatic",x:"Sedan, high-mileage-economy trim. Seller says it needs no repairs. Some seat stains. Open to trades.",u:"https://www.craigslist.org/view/d/prescott-valley-2013-honda-civic-hf-18/pHWtcXk6anSX3ihaL9tjWG"},
+{n:"2013 Hyundai Elantra GLS",t:"car",az:1,p:4200,m:202359,b:7,s:"Private",loc:"Prescott, AZ",c:"Craigslist reply \u00b7 cash only, in person",ti:"Clean, in hand",eng:"4-cyl, 6-speed automatic",x:"Well maintained with a clean interior. Scratch on the driver's rear door.",u:"https://www.craigslist.org/view/d/prescott-2013-hyundai-elantra-gls/7nm8RzfkqUZ2AkQ51R5DDr"},
+{n:"2001 or 2003 Honda Civic",t:"car",az:1,p:2100,m:220112,b:7,ip:.5,s:"Private",loc:"Camp Verde, AZ",c:"Craigslist reply (no phone listed)",ti:"Clean",eng:"4-cyl, automatic",x:"Sedan. The ad gives both years. Gets 38\u201340 mpg but needs a shift solenoid.",u:"https://www.craigslist.org/view/d/camp-verde-2001-honda-civic-auto-ac/oDLAstmECXHRLpvr3L2GES"},
 {n:"2007 Toyota Camry Solara SLE",t:"car",p:4999,m:117146,b:8.5,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"V6, automatic",x:"2-door (coupe or convertible, ask which). Lowest miles of the reliable picks, but a V6 uses more gas.",u:"https://www.cars.com/vehicledetail/a641339d-50be-4feb-a7f1-6811fab43385/"},
 {n:"2006 Toyota Corolla CE",t:"car",p:4570,m:164901,b:9,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"1.8L 4-cyl",x:"Sedan. One of the most dependable small cars made, and good on gas.",u:"https://www.cars.com/vehicledetail/a5d04982-5124-4d74-8be3-2f45319ec3dc/"},
 {n:"2007 Pontiac Vibe",t:"car",p:4999,m:165009,b:8.5,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"1.8L 4-cyl (Toyota engine)",x:"Hatchback built by Toyota, the twin of the Toyota Matrix.",u:"https://www.cars.com/vehicledetail/4ed42521-e932-48d2-b404-c69970721c1b/"},
@@ -120,7 +125,7 @@ const V=[
 const sc=v=>Math.max(1,Math.round((v.b-Math.min(4,Math.max(0,v.m-1e5)/25e3*.5)-(v.sv?1.5:0)-(v.ip||0))*10)/10);
 V.forEach(v=>v.r=sc(v));V.sort((a,b)=>b.r-a.r);V.forEach((v,i)=>v.i=i+1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $=q=>document.querySelector(q),f=n=>n.toLocaleString("en-US"),col=v=>v.s=="Dealer"?"var(--dl)":"var(--acc)";
+const $=q=>document.querySelector(q),f=n=>n.toLocaleString("en-US"),col=v=>v.az?"var(--az)":v.s=="Dealer"?"var(--dl)":"var(--acc)";
 let cur=V[0];
 function show(v){cur=v;
 $("#det").innerHTML=`<h3><span class="n" style="background:${col(v)}">${v.i}</span>${esc(v.n)}</h3>
