@@ -68,9 +68,9 @@ Note: the chime won't sound if the iPhone's silent switch is on, or if the scree
 
 ## First Car Finder
 
-An interactive chart of used cars and small trucks for sale under $5,000 within about 75 miles of Visalia, CA and Williams, AZ, in `car-finder/index.html`.
+An interactive chart of used cars and small trucks for sale under $5,000 within about 75 miles of Visalia, CA, in `car-finder/index.html`.
 
-- Each dot is one vehicle (green dots are around Williams, AZ), plotted by asking price and a reliability score that is adjusted for mileage and title problems.
+- Each dot is one vehicle, plotted by asking price and a reliability score that is adjusted for mileage and title problems.
 - Tap a dot or a row to see mileage, location, seller contact and a link to the listing's photos.
 - Listings were checked on December 20, 2026 and sell quickly, so confirm a vehicle is still available before going to see it.
 
