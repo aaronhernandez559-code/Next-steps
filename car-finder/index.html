@@ -29,7 +29,7 @@ button{font:inherit;color:inherit}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
 </style>
-<div class="top"><span>Within about 75 miles of Visalia, Fresno to Bakersfield</span><span>Listings checked Dec 20, 2026</span></div>
+<div class="top"><span>Within about 75 miles of Visalia, Fresno to Bakersfield</span><span>Listings checked Dec 22, 2026</span></div>
 <h1>A 2007 Camry Solara, 2006 Corolla and 1996 T100 score highest under $5,000</h1>
 <p>Each dot is one vehicle for sale. Higher means more reliable once mileage is counted. Tap a dot or a row for mileage, location, contact and photos.</p>
 <div class="key">
@@ -75,7 +75,7 @@ tbody tr:hover,tbody tr.sel{background:light-dark(#f6efe9,#2c2622)}
 .bar{height:8px;background:var(--line);margin-top:4px}.bar i{display:block;height:100%;background:var(--ink)}
 </style>
 <section class="tbl">
-<h2>All 20 vehicles, most reliable first</h2>
+<h2>All 23 vehicles, most reliable first</h2>
 <table class="stack"><thead><tr><th>Vehicle</th><th>Price</th><th>Miles</th><th>Reliability</th><th>Where</th></tr></thead><tbody id="rows"></tbody></table>
 </section>
 
@@ -96,6 +96,9 @@ tbody tr:hover,tbody tr.sel{background:light-dark(#f6efe9,#2c2622)}
 {
 const B=4,D=5,L=new Map;
 const V=[
+{n:"2008 Honda Civic",t:"car",p:5000,m:135000,b:7.5,s:"Private",loc:"Fresno",c:"Message the seller on OfferUp",ti:"Not stated",eng:"Not stated",x:"Seen in OfferUp search results; may already be sold. 2006\u201308 Civics can crack the engine block, so ask about coolant leaks.",u:"https://offerup.com/explore/sck/ca/visalia/honda-civic"},
+{n:"2014 Toyota Corolla",t:"car",p:4900,m:219000,b:9,s:"Private",loc:"Fresno",c:"Message the seller on OfferUp",ti:"Not stated",eng:"Not stated",x:"Seen in OfferUp search results; may already be sold.",u:"https://offerup.com/explore/sck/ca/fresno/cars-trucks"},
+{n:"2010 Toyota Prius",t:"car",p:4000,m:309000,b:8,s:"Private",loc:"Visalia",c:"Message the seller on OfferUp",ti:"Not stated",eng:"Not stated",x:"Seen in OfferUp search results; may already be sold. Over 300,000 miles, so ask whether the hybrid battery has been replaced.",u:"https://offerup.com/explore/sck/ca/fresno/toyota"},
 {n:"2007 Toyota Camry Solara SLE",t:"car",p:4999,m:117146,b:8.5,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"V6, automatic",x:"2-door (coupe or convertible, ask which). Lowest miles of the reliable picks, but a V6 uses more gas.",u:"https://www.cars.com/vehicledetail/a641339d-50be-4feb-a7f1-6811fab43385/"},
 {n:"2006 Toyota Corolla CE",t:"car",p:4570,m:164901,b:9,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"1.8L 4-cyl",x:"Sedan. One of the most dependable small cars made, and good on gas.",u:"https://www.cars.com/vehicledetail/a5d04982-5124-4d74-8be3-2f45319ec3dc/"},
 {n:"2007 Pontiac Vibe",t:"car",p:4999,m:165009,b:8.5,s:"Dealer",loc:"Car Bakers, 3604 Chester Ave, Bakersfield",c:"661-495-2053 \u00b7 10am\u20135pm",ti:"Not stated",eng:"1.8L 4-cyl (Toyota engine)",x:"Hatchback built by Toyota, the twin of the Toyota Matrix.",u:"https://www.cars.com/vehicledetail/4ed42521-e932-48d2-b404-c69970721c1b/"},
