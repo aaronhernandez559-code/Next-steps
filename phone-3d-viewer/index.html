@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>Phone Angle 3D Viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff;
+    font-family: system-ui, -apple-system, sans-serif; -webkit-user-select: none; user-select: none; touch-action: none; }
+  #cam, #gl { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #cam { object-fit: cover; background: #000; }
+  #gl { display: block; }
+  #ui { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.8) 35%);
+    display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .row span { font-size: 13px; min-width: 90px; }
+  button, .btn { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); color: #fff;
+    border-radius: 10px; padding: 10px 12px; font-size: 15px; cursor: pointer; }
+  input[type=range] { flex: 1; min-width: 120px; }
+  input[type=file] { display: none; }
+  #status { font-size: 13px; opacity: .9; min-height: 1em; }
+  #start { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.9); padding: 20px; text-align: center; }
+  #start p { font-size: 15px; line-height: 1.4; opacity: .85; max-width: 320px; }
+  #start button { font-size: 18px; padding: 16px 22px; }
+</style>
+</head>
+<body>
+
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="gl"></canvas>
+
+<div id="start">
+  <div>
+    <p>Point your phone at the real object. The 3D model is drawn from the same angle you are holding the phone.</p>
+    <p><button id="go">Start camera and motion sensors</button></p>
+    <p style="font-size:13px">Needs HTTPS hosting. On iPhone you will be asked for motion access.</p>
+  </div>
+</div>
+
+<div id="ui">
+  <div id="status">Tap Start, or drag the screen to look around.</div>
+  <div class="row">
+    <label class="btn">Load .glb<input id="file" type="file" accept=".glb,.gltf"></label>
+    <button id="place">Place in view</button>
+    <button id="toggleCam">Toggle camera</button>
+  </div>
+  <div class="row"><span>Field of view</span><input id="fov" type="range" min="20" max="90" value="65"></div>
+  <div class="row"><span>Opacity</span><input id="op" type="range" min="0.1" max="1" step="0.05" value="1"></div>
+  <div class="row"><span>Spin model</span><input id="spin" type="range" min="0" max="360" value="0"></div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const $ = id => document.getElementById(id);
+const video = $('cam'), canvas = $('gl'), statusEl = $('status');
+const fovEl = $('fov'), opEl = $('op'), spinEl = $('spin');
+const setStatus = t => { statusEl.textContent = t; };
+
+// ---------- Three.js setup ----------
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x555555, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+sun.position.set(2, 4, 3);
+scene.add(sun);
+
+// The virtual camera sits at the origin and copies the phone's pose, so the
+// model is drawn from exactly the angle the phone is held at.
+const camera = new THREE.PerspectiveCamera(65, 1, 0.01, 100);
+
+// The model sits in the world in front of you. Tilting the phone reveals other sides.
+const DIST = 3;
+const anchor = new THREE.Group();   // position = where the model sits in the world
+const spinner = new THREE.Group();  // rotation = user spin slider
+anchor.add(spinner);
+anchor.position.set(0, 0, -DIST);
+scene.add(anchor);
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---------- Phone orientation -> camera rotation ----------
+const ZEE = new THREE.Vector3(0, 0, 1);
+const Q_X = new THREE.Quaternion(-Math.SQRT1_2, 0, 0, Math.SQRT1_2); // rear camera looks out the back
+const euler = new THREE.Euler();
+const qTmp = new THREE.Quaternion();
+const deviceQ = new THREE.Quaternion();  // latest phone pose
+const dragQ = new THREE.Quaternion();    // finger-drag adjustment
+const dragE = new THREE.Euler(0, 0, 0, 'YXZ');
+let sensorsOn = false, placed = false;
+
+function screenAngle() {
+  const a = screen.orientation ? screen.orientation.angle : window.orientation;
+  return THREE.MathUtils.degToRad(a || 0);
+}
+
+function onOrientation(e) {
+  if (e.alpha == null || e.beta == null) return;
+  euler.set(
+    THREE.MathUtils.degToRad(e.beta),
+    THREE.MathUtils.degToRad(e.alpha),
+    -THREE.MathUtils.degToRad(e.gamma),
+    'YXZ'
+  );
+  deviceQ.setFromEuler(euler).multiply(Q_X).multiply(qTmp.setFromAxisAngle(ZEE, -screenAngle()));
+  if (!sensorsOn) { sensorsOn = true; setStatus('Motion sensors on. Tilt and turn the phone.'); }
+  if (!placed) placeInView();
+}
+
+const orientEvent = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
+
+async function startSensors() {
+  // iOS needs this call made directly inside the button tap.
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    const r = await DeviceOrientationEvent.requestPermission();
+    if (r !== 'granted') throw new Error('motion access was denied');
+  }
+  window.addEventListener(orientEvent, onOrientation, true);
+  setTimeout(() => {
+    if (!sensorsOn) setStatus('No motion data here. Drag the screen to look around.');
+  }, 1500);
+}
+
+async function startCamera() {
+  const stream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+    audio: false
+  });
+  video.srcObject = stream;
+  await video.play();
+}
+
+// Place the model straight ahead of wherever the phone is pointing now.
+function placeInView() {
+  const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(deviceQ);
+  anchor.position.copy(fwd.multiplyScalar(DIST));
+  dragE.set(0, 0, 0, 'YXZ');
+  dragQ.identity();
+  placed = true;
+}
+
+$('go').addEventListener('click', async () => {
+  $('go').disabled = true;
+  const sensorP = startSensors();      // called first so the iOS permission prompt works
+  const msgs = [];
+  try { await startCamera(); } catch (err) { msgs.push('Camera: ' + err.message); }
+  try { await sensorP; } catch (err) { msgs.push('Motion: ' + err.message); }
+  $('start').style.display = 'none';
+  if (msgs.length) setStatus(msgs.join(' | ') + '. Drag the screen to look around.');
+});
+
+// Drag fallback (computer, or phone without sensors)
+let dragging = false, lx = 0, ly = 0;
+canvas.addEventListener('pointerdown', e => {
+  dragging = true; lx = e.clientX; ly = e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  dragE.y -= (e.clientX - lx) * 0.005;
+  dragE.x = THREE.MathUtils.clamp(dragE.x - (e.clientY - ly) * 0.005, -1.5, 1.5);
+  dragQ.setFromEuler(dragE);
+  lx = e.clientX; ly = e.clientY;
+});
+const endDrag = () => { dragging = false; };
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+
+renderer.setAnimationLoop(() => {
+  camera.quaternion.copy(deviceQ).multiply(dragQ);
+  renderer.render(scene, camera);
+});
+
+// ---------- Model loading ----------
+const loader = new GLTFLoader();
+const modelHolder = new THREE.Group();
+spinner.add(modelHolder);
+let modelMats = [];
+
+function applyOpacity() {
+  const v = +opEl.value;
+  modelMats.forEach(m => { m.transparent = v < 1; m.opacity = v; });
+}
+
+function setModel(root) {
+  modelHolder.clear();
+  // Centre and scale the model so it is about 1.2 units across.
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const s = 1.2 / (Math.max(size.x, size.y, size.z) || 1);
+  const wrap = new THREE.Group();
+  wrap.add(root);
+  root.position.sub(center);
+  wrap.scale.setScalar(s);
+  modelHolder.add(wrap);
+
+  modelMats = [];
+  root.traverse(o => {
+    if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => modelMats.push(m));
+  });
+  applyOpacity();
+}
+
+function loadUrl(url, name) {
+  setStatus('Loading ' + name + '...');
+  loader.load(
+    url,
+    gltf => { setModel(gltf.scene); setStatus('Loaded ' + name + '.'); },
+    undefined,
+    err => setStatus('Could not load model: ' + (err.message || err))
+  );
+}
+
+// Starter shape so you can test before loading your own model.
+setModel(new THREE.Mesh(
+  new THREE.TorusKnotGeometry(0.4, 0.14, 160, 24),
+  new THREE.MeshStandardMaterial({ color: 0x3aa0ff, roughness: 0.35, metalness: 0.1 })
+));
+
+$('file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (f) loadUrl(URL.createObjectURL(f), f.name);
+});
+// Or host the model next to this page and open index.html?model=yourmodel.glb
+const modelParam = new URLSearchParams(location.search).get('model');
+if (modelParam) loadUrl(modelParam, modelParam.split('/').pop());
+
+// ---------- Controls ----------
+$('place').addEventListener('click', placeInView);
+$('toggleCam').addEventListener('click', () => {
+  video.style.visibility = video.style.visibility === 'hidden' ? 'visible' : 'hidden';
+});
+fovEl.addEventListener('input', () => { camera.fov = +fovEl.value; camera.updateProjectionMatrix(); });
+camera.fov = +fovEl.value;
+camera.updateProjectionMatrix();
+opEl.addEventListener('input', applyOpacity);
+spinEl.addEventListener('input', () => { spinner.rotation.y = THREE.MathUtils.degToRad(+spinEl.value); });
+</script>
+</body>
+</html>
