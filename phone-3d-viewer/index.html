@@ -33,6 +33,7 @@
 
 <video id="cam" playsinline muted autoplay></video>
 <canvas id="gl"></canvas>
+<video id="front" playsinline muted autoplay style="display:none"></video>
 
 <div id="start">
   <div>
@@ -48,6 +49,7 @@
     <label class="btn">Load .glb<input id="file" type="file" accept=".glb,.gltf"></label>
     <button id="place">Place in view</button>
     <button id="toggleCam">Toggle camera</button>
+    <button id="head">Head tracking</button>
   </div>
   <div class="row"><span>Field of view</span><input id="fov" type="range" min="20" max="90" value="65"></div>
   <div class="row"><span>Opacity</span><input id="op" type="range" min="0.1" max="1" step="0.05" value="1"></div>
@@ -58,7 +60,8 @@
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+    "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14"
   }
 }
 </script>
@@ -66,6 +69,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision';
 
 const $ = id => document.getElementById(id);
 const video = $('cam'), canvas = $('gl'), statusEl = $('status');
@@ -191,8 +195,111 @@ const endDrag = () => { dragging = false; };
 canvas.addEventListener('pointerup', endDrag);
 canvas.addEventListener('pointercancel', endDrag);
 
+// ---------- Head tracking (front camera) ----------
+// In head mode the camera orbits the model to match where your head is,
+// so the model is drawn from the angle you are viewing the screen from.
+const front = $('front');
+const headBtn = $('head');
+const HEAD_DIST = 3;
+const HEAD_CENTER = new THREE.Vector3(0, 0, -HEAD_DIST);
+const FRONT_HFOV = THREE.MathUtils.degToRad(70); // assumed front camera field of view
+let headMode = false, headYaw = 0, headPitch = 0, lastFrameTime = -1, faceLM = null;
+
+async function loadFaceModel() {
+  if (faceLM) return;
+  const fileset = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+  const opts = {
+    baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task' },
+    runningMode: 'VIDEO',
+    numFaces: 1
+  };
+  try {
+    faceLM = await FaceLandmarker.createFromOptions(fileset, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'GPU' } });
+  } catch (_) {
+    faceLM = await FaceLandmarker.createFromOptions(fileset, { ...opts, baseOptions: { ...opts.baseOptions, delegate: 'CPU' } });
+  }
+}
+
+async function startFront() {
+  const stream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+    audio: false
+  });
+  front.srcObject = stream;
+  await front.play();
+}
+
+function stopStream(el) {
+  if (el.srcObject) el.srcObject.getTracks().forEach(t => t.stop());
+  el.srcObject = null;
+}
+
+headBtn.addEventListener('click', async () => {
+  headBtn.disabled = true;
+  if (!headMode) {
+    try {
+      setStatus('Starting front camera and face tracking...');
+      stopStream(video);                 // one camera at a time on most phones
+      video.style.visibility = 'hidden';
+      await startFront();
+      await loadFaceModel();
+      anchor.position.copy(HEAD_CENTER);
+      dragQ.identity();
+      headMode = true;
+      headBtn.textContent = 'Stop head tracking';
+      setStatus('Head tracking on. Move your head to change the view.');
+    } catch (err) {
+      stopStream(front);
+      video.style.visibility = 'visible';
+      setStatus('Head tracking failed: ' + err.message);
+    }
+  } else {
+    headMode = false;
+    stopStream(front);
+    video.style.visibility = 'visible';
+    headBtn.textContent = 'Head tracking';
+    try { await startCamera(); } catch (_) {}
+    setStatus('Head tracking off.');
+  }
+  headBtn.disabled = false;
+});
+
+function trackFace() {
+  if (headMode && faceLM && front.readyState >= 2 && front.currentTime !== lastFrameTime) {
+    lastFrameTime = front.currentTime;
+    const res = faceLM.detectForVideo(front, performance.now());
+    const lm = res.faceLandmarks && res.faceLandmarks[0];
+    if (lm) {
+      const W = front.videoWidth, H = front.videoHeight;
+      const f = (W / 2) / Math.tan(FRONT_HFOV / 2);  // focal length in pixels
+      const nose = lm[1];
+      // The raw camera image is not mirrored: your right side appears on the image's left.
+      const offX = (W / 2 - nose.x * W) / f;
+      const offY = (H / 2 - nose.y * H) / f;
+      const limit = THREE.MathUtils.degToRad(70);
+      const tYaw = THREE.MathUtils.clamp(Math.atan(offX), -limit, limit);
+      const tPitch = THREE.MathUtils.clamp(Math.atan(offY), -limit, limit);
+      headYaw += (tYaw - headYaw) * 0.25;
+      headPitch += (tPitch - headPitch) * 0.25;
+    }
+  }
+  requestAnimationFrame(trackFace);
+}
+requestAnimationFrame(trackFace);
+
+function updateHeadView() {
+  const cp = Math.cos(headPitch);
+  camera.position.set(
+    HEAD_CENTER.x + Math.sin(headYaw) * cp * HEAD_DIST,
+    HEAD_CENTER.y + Math.sin(headPitch) * HEAD_DIST,
+    HEAD_CENTER.z + Math.cos(headYaw) * cp * HEAD_DIST
+  );
+  camera.lookAt(HEAD_CENTER);
+}
+
 renderer.setAnimationLoop(() => {
-  camera.quaternion.copy(deviceQ).multiply(dragQ);
+  if (headMode) updateHeadView();
+  else camera.quaternion.copy(deviceQ).multiply(dragQ);
   renderer.render(scene, camera);
 });
 
